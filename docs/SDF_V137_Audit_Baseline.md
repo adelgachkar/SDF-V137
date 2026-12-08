@@ -74,4 +74,4 @@ where $A$ and $B$ form the central shared hinge axis, and $C_i$ form the outer r
 
 1. **Current Assumption:** Total reactive energy is uniformly distributed across the 30 edge participations, with 2 active degrees of freedom designated for polar input/output.
 2. **Pending Proof:** To graduate from a combinatorial hypothesis to an exact physical leakage rate ($\eta_P$), future nodes must derive the transition via microwave impedance matching, scattering parameters ($S_{11}, S_{22}$), and explicit boundary port coupling equations.
-'@ -Encoding utf8
+

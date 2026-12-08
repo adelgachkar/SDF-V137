@@ -90,6 +90,7 @@ Project documentation contains two distinct, incompatible baseline calibrations 
 - Over 49 five-fold blocks (245 elementary steps):
   $$\sum \Delta \phi = 245 \times \left(72^\circ - \theta_{\text{deg}}\right) = 49 \times \left(360^\circ - 5\theta_{\text{deg}}\right) = 49 \delta_0 \approx 359.4486^\circ$$
   This near-$360^\circ$ accumulation ($\approx 359.45^\circ$) defines the exact vernier recurrence cycle observed in the synchronous phase profile.
+  *(erratum 2026-12-08: the sum is `360.449055°`, i.e. it overshoots, not undershoots — see §7)*
 
 ---
 
@@ -99,3 +100,19 @@ All assertions are validated via standard library tests in:
 
 - `tests/test_sdf_v137_valve_node.py` (Core geometry, leakage, and valve behavior)
 - `tests/test_sdf_v137_audit.py` (Documented baselines and corrected Vernier accumulation)
+
+---
+
+## 7. Erratum — 2026-12-08 (vernier accumulation in §5.1)
+
+§5.1 printed `49 δ₀ ≈ 359.4486°` and called it a near-360° accumulation. The arithmetic is wrong: `49 × 360° / (2π) × δ₀` is computed by `verify_audit_math.py` as
+
+```
+step gap              = 1.471220634…deg
+245-step accumulation = 360.449055450…deg
+49 * delta_0          = 360.449055450…deg
+```
+
+So the recurrence **overshoots** 360° by 0.449055° rather than falling short of it by 0.5514°. The identity `245 × (72° − θ_deg) = 49 × (360° − 5θ_deg)` holds exactly; only the quoted decimal was wrong. Any argument that depends on the sign of the residual must be re-checked.
+
+`python verify_audit_math.py` → `exit=0` (its `assert isclose(..., abs_tol=1e-10)` passes).
