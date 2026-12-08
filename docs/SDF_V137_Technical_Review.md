@@ -122,13 +122,16 @@ volume = (HBAR / (impedance * C_LIGHT**2))**3   # «Planck-cell volume»
 
 ## ۶. بسته‌بندی و بازتولیدپذیری
 
-1. **بدون `requirements.txt`/`pyproject.toml`.** `numpy`, `matplotlib` (و `scipy` اختیاری) هیچ‌جا اعلام نشده‌اند.
+*وضعیت پس از اجرای اصلاحات در ۲۰۲۶-۱۲-۰۸: موارد ۱، ۵، ۶، ۷ و نبودِ نسخه‌بندی رفع شدند (موارد ✔)؛ ۲، ۳ و ۴ باز هستند.*
+
+1. ✔ **`requirements.txt` اضافه شد** (`numpy`, `matplotlib`, `scipy` اختیاری, `pytest`)؛ `pyproject.toml` هنوز نیست.
 2. **`.venv` ناقص است:** pytest ندارد، پس ادعای «۳۲/۳۲ آزمون» فقط با مفسر سیستمی برقرار است؛ `unittest discover` روی `.venv` با `exit=1` شکست می‌خورد.
 3. **تنها فایل آزمونِ pytest-محور** (`tests/test_sdf_v137_asymmetric_coupling.py`) از قرارداد یونیت‌تستِ بقیهٔ پروژه تخطی می‌کند و در محیط خود پروژه نامرئی است.
 4. **کد تکراری:** `patch_sdf.py` نسخهٔ متنیِ `src/` را دوباره نگه می‌دارد؛ `.ps1` هم همان سورس‌ها را به‌صورت here-string جاسازی می‌کند (سه نسخه از یک ماژول). `scripts/plot_dynamic_flux.py.bak` بایگانی بی‌دلیل است.
-5. **دو فایل تقریباً هم‌نام:** `sdf_v137_feedback_curvature.py` و `sdf_v137_feedback_curvature .py` (فاصله در نام).
-6. **پوشه‌های زائد:** `.pytest_cache/`, `__pycache__/`, `.benchmarks/` تحویل داده شده‌اند.
-7. **مسیرهای مطلق لینوکسی** در کد: `Path('/mnt/data/asymmetric_coupling_trapped_mass_analysis.png')` و `parents[1]` (که یک پوشه بالاتر از ریشهٔ پروژه است).
+5. ✔ **دو فایل تقریباً هم‌نام:** نسخهٔ دارای فاصله (`sdf_v137_feedback_curvature .py`) حذف شد؛ قابل بازگردانی از کامیت `f67c7e7`.
+6. ✔ **پوشه‌های زائد:** `.pytest_cache/`, `__pycache__/`, `.benchmarks/`, `.venv/`, `.vscode/` اکنون در `.gitignore` هستند (روی دیسک می‌مانند، ردیابی نمی‌شوند).
+7. ✔ **مسیرهای مطلق لینوکسی** حذف شدند: خروجی کنار خود اسکریپت نوشته می‌شود و `PROJECT_ROOT` به `parents[0]` اصلاح شد.
+8. ✔ **نسخه‌بندی:** مخزن git با کامیت پایه راه اندازی شد؛ پیش از آن هیچ تاریخچه‌ای وجود نداشت.
 
 ---
 
