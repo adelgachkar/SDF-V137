@@ -1,0 +1,12 @@
+# SDF-V137 runtime dependencies.
+# Python 3.10+ (dataclasses in slot form, PEP 604 unions in annotations).
+numpy>=1.24
+matplotlib>=3.7
+
+# Optional: real Welch PSD. Without SciPy the analyser silently falls back to a
+# pure-NumPy periodogram, so install this if you are quoting PSD numbers.
+scipy>=1.10
+
+# Test runner. The suite is mostly stdlib unittest, but
+# tests/test_sdf_v137_asymmetric_coupling.py is pytest-style.
+pytest>=7.4

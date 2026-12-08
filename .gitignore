@@ -1,0 +1,15 @@
+# Virtual environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.benchmarks/
+.vscode/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*~
+*.bak
+*.tmp
+.tmp*
