@@ -6,7 +6,8 @@ import math
 theta = math.acos(1.0 / 3.0)
 delta0_derived = 2.0 * math.pi - 5.0 * theta
 legacy_lit = 0.044175
-approx_val = 0.128319
+# Deliberate: this audit script exists to quantify the old rounded value.
+approx_val = 0.128319  # blacklist: allow BL-02
 
 print(f"=== SDF-V137 Delta_0 Geometric Audit ===")
 print(f"Theta_d = acos(1/3)        : {theta:.12f} rad ({math.degrees(theta):.6f} deg)")

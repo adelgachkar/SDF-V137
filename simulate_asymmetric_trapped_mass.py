@@ -105,7 +105,19 @@ def run_simulation(num_cycles: int = N_CYCLES):
     freq_asym_ppm = dispersion_ppm + vortex_ppm
     freq_no_vortex_ppm = dispersion_ppm.copy()
     freq_sym_ppm = np.zeros(num_cycles)
-    return locals()
+    return {
+        "delta_asym": delta_asym,
+        "delta_sym": delta_sym,
+        "mass_asym": mass_asym,
+        "mass_sym": mass_sym,
+        "freq_asym_ppm": freq_asym_ppm,
+        "freq_no_vortex_ppm": freq_no_vortex_ppm,
+        "freq_sym_ppm": freq_sym_ppm,
+        "lambda_vortex": lambda_vortex,
+        "E_asym": E_asym,
+        "E_sym": E_sym,
+        "summaries": summaries,
+    }
 
 
 def make_plot(output_path: Path | None = None):

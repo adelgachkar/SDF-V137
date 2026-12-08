@@ -8,7 +8,10 @@
 python scripts/parameter_inventory.py            # گزارش کامل
 python scripts/parameter_inventory.py --strict   # دروازهٔ CI: هر ضریب مرده → exit 1
 python scripts/parameter_inventory.py --json     # خروجی ماشین‌خوان
+python scripts/blacklist_check.py                # دروازهٔ لیست سیاهه (۱۴ قاعده)
 ```
+
+لیست سیاههٔ کامل و نردبان بلوغ در [`SDF_V137_Maturity_Roadmap.md`](SDF_V137_Maturity_Roadmap.md) آمده است.
 
 **نتیجهٔ اسکن (پس از اعمال اصلاحات):** **۲۰۴** ضریب عددی در ۱۱ ماژول، و **صفر** ضریب مرده: `--strict` → **`exit=0`** («no dead defaults»). پیش از اصلاح: ۲۱۴ ضریب و ۱۰ مرده.
 
