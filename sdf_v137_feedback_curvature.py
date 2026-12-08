@@ -11,6 +11,13 @@ import math
 import sys
 from pathlib import Path
 
+# Windows consoles default to a cp1252 codepage and raise
+# UnicodeEncodeError on the Persian progress lines below.  Reconfigure the
+# streams instead of degrading the messages.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 # تصحیح مسیر ریشه پروژه برای واردسازی پکیج‌های src
 ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:

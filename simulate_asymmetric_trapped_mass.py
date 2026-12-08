@@ -9,12 +9,18 @@ import math
 import sys
 from pathlib import Path
 
+# Windows consoles default to cp1252 and raise UnicodeEncodeError on the
+# non-ASCII progress lines below.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 from src.sdf_v137_asymmetric_coupling import asymmetric_coupling, ValveParameters
@@ -102,7 +108,9 @@ def run_simulation(num_cycles: int = N_CYCLES):
     return locals()
 
 
-def make_plot(output_path: Path = Path('/mnt/data/asymmetric_coupling_trapped_mass_analysis.png')):
+def make_plot(output_path: Path | None = None):
+    if output_path is None:
+        output_path = Path(__file__).with_name("asymmetric_coupling_trapped_mass_analysis.png")
     d = run_simulation()
     n = np.arange(1, N_CYCLES + 1)
     fig, axes = plt.subplots(2, 2, figsize=(13.2, 9.0), constrained_layout=True)
