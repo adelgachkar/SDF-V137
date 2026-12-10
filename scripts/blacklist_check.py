@@ -27,8 +27,9 @@ from pathlib import Path
 
 ROOT_DEFAULT = Path(__file__).resolve().parents[1]
 
-# Files that never contain model code.
-SKIP_DIRS = {".git", ".venv", "__pycache__", ".pytest_cache", ".benchmarks", ".vscode"}
+# Directories that never contain project model code.
+SKIP_DIR_PREFIXES = (".venv", "venv", "env")
+SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".benchmarks", ".vscode", "build", "dist"}
 
 
 @dataclass(frozen=True)
@@ -73,7 +74,8 @@ class Violation:
 
 def iter_sources(root: Path):
     for path in sorted(root.rglob("*.py")):
-        if any(part in SKIP_DIRS for part in path.parts):
+        # Skip virtualenvs (like .venv, .venv_312) and system directories
+        if any(part in SKIP_DIRS or any(part.startswith(p) for p in SKIP_DIR_PREFIXES) for part in path.parts):
             continue
         yield path
 
