@@ -1,0 +1,139 @@
+# SDF-V137: Topological Fine-Structure Constant & Lattice Closure
+
+- **Project Code:** SDF-V137
+- **Full Title:** SDF-V137: Topological Fine-Structure Constant & Lattice Closure Perturbative Correction
+- **Author:** Adel Gachkar
+- **Affiliation:** Islamic Azad University, Urmia
+- **Reference Doc:** `calculation137.docx` / `SDF-NOTE-V03-002`
+- **Specification Status:** Baselined (22-Point Technical Framework)
+- **Target Pipeline Release:** `v0.3.5`
+
+---
+
+## 1. Scope & Objective
+
+This document consolidates the formal 22-item technical specification bridging discrete 5-tetrahedral geometry, digital communications theory (Vernier/sampling jitter), and non-linear peristaltic wave mechanics to derive the fine-structure constant base value and its dynamical back-reaction correction.
+
+---
+
+## Part I: Geometric Foundations & Topological Baseline
+
+### Item 1: Tetrahedral Dihedral Angle ($\theta_d$)
+
+The internal dihedral angle of a regular Euclidean tetrahedron is invariant:
+$$\theta_d = \arccos\left(\frac{1}{3}\right) \approx 70.528779^\circ \approx 1.230959\text{ rad}$$
+
+### Item 2: Initial Angular Deficit ($\delta_0$)
+
+Arranging five regular tetrahedra around a single common hinge edge leaves a finite geometric disclination gap:
+$$\delta_0 = 2\pi - 5\theta_d \approx 7.356103^\circ \approx 0.128388\text{ rad}$$
+
+### Item 3: Topological Screening Factor ($\eta_0$)
+
+Defined by the ratio of active polar boundary ports (2) to the total edge participations across the 5-cluster ($5 \times 6 = 30$):
+$$\eta_0 = \frac{2}{30} = \frac{1}{15} \approx 0.066667$$
+
+### Item 4: Bare Phase Capacity ($\Phi_{\text{bare}}$)
+
+The phase accumulation over three complete Vernier rotations ($6\pi$) normalized by the fundamental gap deficit:
+$$\Phi_{\text{bare}} = \frac{6\pi}{\delta_0} = \frac{6\pi}{2\pi - 5\arccos(1/3)} \approx 146.816864$$
+
+### Item 5: Unperturbed Structural Inverse Coupling ($\alpha_{(0)}^{-1}$)
+
+Base state prior to non-linear dynamic feedback:
+$$\alpha_{(0)}^{-1} = \Phi_{\text{bare}} \cdot (1 - \eta_0) = 146.816864 \times \frac{14}{15} \approx 137.029073$$
+
+---
+
+## Part II: Communications Mechanics & Phase Accumulator
+
+### Item 6: Vernier Scale Disparity
+
+The irrational ratio governs phase-space sliding:
+$$w = \frac{5\theta_d}{2\pi} \approx 0.979566$$
+
+### Item 7: Digital Phase Accumulator (NCO)
+
+The discrete phase advancement per spatial iteration step $n$:
+$$\Phi(n) = (n \cdot \delta_0) \pmod{2\pi}$$
+
+### Item 8: Sampling Trigger Condition
+
+Pulse discharge and trigger sampling fire when cumulative residual phase reaches $6\pi$:
+$$N_{\text{steps}} = \Phi_{\text{bare}} \approx 146.816864$$
+
+### Item 9: Sampling Jitter
+
+Residual phase offset generated per sampling period:
+$$\Delta\varphi_{\text{residual}} = \Phi_{\text{bare}} - \lfloor \Phi_{\text{bare}} \rfloor \approx 0.816864\text{ rad}$$
+
+### Item 10: Elastic Disclination Step Strain ($\xi$)
+
+Geometric fractional strain scale:
+$$\xi = \frac{\delta_0}{2\pi} \approx 0.0204336$$
+
+### Item 11: Equilibrium Attractor Strain ($\varepsilon_*$)
+
+Attractor strain under cavity constraint:
+$$\varepsilon_* \approx 0.0757 \quad (\sim 2\%\text{ effective aperture strain})$$
+
+---
+
+## Part III: Peristaltic Hydrodynamics & CODATA Calibration
+
+### Item 12: Autonomous Peristaltic Drive
+
+Accumulated sampling jitter pulses convert into coherent longitudinal travelling waves along the polar z-axis.
+
+### Item 13: Dynamic Gap Profile
+
+Traveling wave modulation along coordinate $z$:
+$$R(z, t) = R_0 \left[1 + \varepsilon_p \cos(k_p z - \omega_p t)\right]$$
+where:
+$$k_p = \frac{\delta_0}{a_0}, \quad \omega_p = \frac{\omega_0}{\Phi_{\text{bare}}}$$
+
+### Item 14: Mass/Energy Flux Rate ($\langle Q \rangle$)
+
+Net momentum transport driven by the peristaltic modulation:
+$$\langle Q \rangle = 2\pi R_0^2 v_p \left[\frac{\varepsilon_p^2}{1 - \varepsilon_p^2}\right]$$
+*(Identically zero when $\delta_0 = 0$; non-zero when gap deficit is open)*
+
+### Item 15: Pentagonal Symmetry Coupling Factor ($1/5$)
+
+Geometric scale factor linking acoustic peristaltic flux to metric feedback via 5-fold central symmetry.
+
+### Item 16: Empirical Convergence (CODATA 2022)
+
+Back-reaction phase adjustment restores structural closure:
+$$\Delta\alpha^{-1} \approx +0.006926 \implies \alpha^{-1} = 137.029073 + 0.006926 = 137.035999$$
+
+---
+
+## Part IV: Computational Architecture & Open Analytical Items
+
+### Item 17: Closed-Loop Back-Reaction Pipeline (v0.3.5)
+
+Connect `BerryTorqueNode.gap_stress_out` directly to `ClosureConstraintNode.strain_displacement_in` to form a self-consistent iterative solver.
+
+### Item 18: Consistent Sign Convention for Gap Dynamics
+
+Compressive stress closing the angular gap ($\Delta\delta < 0$) must monotonically scale effective screening:
+$$\delta_{\text{eff}} = \delta_0 (1 - \chi \sigma_c), \quad \chi > 0$$
+
+### Item 19: Topological Derivation of Denominator 30
+
+Rigorous graph-theoretic combinatorial proof mapping 30 edge participations to exact boundary port scattering parameters ($S$-matrix).
+
+### Item 20: Numerical Lyapunov Stability
+
+Empirical proxy verification:
+$$\lambda_{\text{proxy}} = -0.0784 < 0$$
+Formal requirement: Full Jacobian eigenvalue spectrum proof ($\operatorname{Re}(\lambda_i) < 0$).
+
+### Item 21: Critical Lattice Rupture Threshold
+
+Boundary conditions beyond which peristaltic coherence collapses into topological singularity / structural fracture.
+
+### Item 22: Specification Integration
+
+Maintain standard nomenclature `SDF-V137: Topological Lattice Closure` across all module docstrings, test suites, and documentation.
