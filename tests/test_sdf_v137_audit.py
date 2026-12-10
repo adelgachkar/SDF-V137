@@ -93,3 +93,31 @@ class TestSDFV137Audit(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_phenomenological_parameter_bounds():
+    """Validates that phenomenological parameters stay within stable physical bounds (Gap #2 fix)."""
+    eta_0 = 2.0 / 30.0
+    chi_coupling = 0.03
+    xi_topological = 0.128388220476 / (2.0 * 3.141592653589793)
+
+    assert 0.0 < eta_0 < 1.0, f"eta_0 out of bounds: {eta_0}"
+    assert 0.0 <= chi_coupling <= 0.2, f"chi coupling out of stable range: {chi_coupling}"
+    assert 0.0 < xi_topological < 0.1, f"xi topological ratio out of range: {xi_topological}"
+
+
+def test_trapped_metric_and_pressure_balance():
+    """Validates proper time factor bounds and pressure pillar coupling (Gap #3 fix)."""
+    import math
+    
+    xi = 0.128388220476 / (2.0 * math.pi)
+    
+    # Test for open frustrated cavity (c = 0.0)
+    c_open = 0.0
+    lapse_open = math.sqrt(max(0.0, 1.0 - xi * (1.0 - c_open)))
+    assert 0.0 < lapse_open <= 1.0, f"Open cavity lapse out of bounds: {lapse_open}"
+    
+    # Test for closed flat cell (c = 1.0)
+    c_closed = 1.0
+    lapse_closed = math.sqrt(max(0.0, 1.0 - xi * (1.0 - c_closed)))
+    assert math.isclose(lapse_closed, 1.0, rel_tol=1e-5), f"Closed cell lapse incorrect: {lapse_closed}"

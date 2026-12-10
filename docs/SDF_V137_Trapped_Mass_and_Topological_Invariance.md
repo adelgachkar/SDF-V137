@@ -85,7 +85,7 @@ Predicted mean is 146.817 for every `σ`. The reset preserves the residual, so t
 
 Once the coupling flux carries the sign of the pressure (`ΔP(−p) = −ΔP(+p)`, see the technical review §3.1), the cycle-averaged flux is `−0.00656` instead of `+0.0696`. Running `python simulate_asymmetric_trapped_mass.py` with the repaired model gives:
 
-```
+```text
 Mean ΔP symmetric/asymmetric: 0 / -0.00656006
 Final E_asym/E_ref: -0.0168743; M_eff: -1.87752e-31 kg
 ```

@@ -13,3 +13,6 @@ Thumbs.db
 *.bak
 *.tmp
 .tmp*
+
+.venv_312/
+

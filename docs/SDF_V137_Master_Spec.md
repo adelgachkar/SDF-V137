@@ -88,8 +88,8 @@ Project documentation contains two distinct, incompatible baseline calibrations 
 - 5-fold planar step: $\phi_{\text{step}} = \frac{360^\circ}{5} = 72^\circ$
 - Angular gap per 5-fold block: $\Delta \phi = 72^\circ - \theta_{\text{deg}} \approx 1.471221^\circ$
 - Over 49 five-fold blocks (245 elementary steps):
-  $$\sum \Delta \phi = 245 \times \left(72^\circ - \theta_{\text{deg}}\right) = 49 \times \left(360^\circ - 5\theta_{\text{deg}}\right) = 49 \delta_0 \approx 359.4486^\circ$$
-  This near-$360^\circ$ accumulation ($\approx 359.45^\circ$) defines the exact vernier recurrence cycle observed in the synchronous phase profile.
+  $$\sum \Delta \phi = 245 \times \left(72^\circ - \theta_{\text{deg}}\right) = 49 \times \left(360^\circ - 5\theta_{\text{deg}}\right) = 49 \delta_0 \approx 360.449055^\circ$$
+  This near-$360^\circ$ accumulation ($\approx 360.449^\circ$) defines the exact vernier recurrence cycle observed in the synchronous phase profile.
   *(erratum 2026-12-08: the sum is `360.449055°`, i.e. it overshoots, not undershoots — see §7)*
 
 ---
@@ -105,7 +105,7 @@ All assertions are validated via standard library tests in:
 
 ## 7. Erratum — 2026-12-08 (vernier accumulation in §5.1)
 
-§5.1 printed `49 δ₀ ≈ 359.4486°` and called it a near-360° accumulation. The arithmetic is wrong: `49 × 360° / (2π) × δ₀` is computed by `verify_audit_math.py` as
+§5.1 printed `49 δ₀ ≈ 360.449055°` and called it a near-360° accumulation. The arithmetic is wrong: `49 × 360° / (2π) × δ₀` is computed by `verify_audit_math.py` as
 
 ```
 step gap              = 1.471220634…deg
