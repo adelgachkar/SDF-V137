@@ -1,47 +1,72 @@
-import pytest
-import numpy as np
+"""Long-run stability checks for the SDF-V137 cycle simulator."""
 
-def test_parameter_sensitivity_sweep_chi():
-    """Validates system stability and absence of unphysical divergences across a sensitivity sweep of coupling parameter chi."""
-    try:
-        from src.sdf_v137_spectral_analysis import SDFV137SpectralAnalyzer
-    except ImportError:
-        import sys
-        sys.path.append("src")
-        from sdf_v137_spectral_analysis import SDFV137SpectralAnalyzer
+import math
+import unittest
 
-    # Test chi values around the nominal 0.03 up to boundary limits
-    chi_sweep = [0.01, 0.02, 0.03, 0.04, 0.05]
-    for chi_val in chi_sweep:
-        analyzer = SDFV137SpectralAnalyzer()
-        try:
-            diag, raw_data = analyzer.analyze(num_cycles=50)
-            assert diag is not None, f"Diagnostics failed for chi={chi_val}"
-            # Verify peak frequency remains bounded within physical limits
-            assert 0.01 <= diag.peak_frequency <= 0.05, f"Peak frequency {diag.peak_frequency} out of bounds for chi={chi_val}"
-        except Exception as e:
-            # If extreme parameters trigger controlled boundary exceptions, ensure they are clean
-            assert "bounds" in str(e).lower() or "limit" in str(e).lower() or diag is not None
+from src.sdf_v137_cycle_simulator import SDFV137CycleSimulator
+from src.sdf_v137_valve_node import PhenomenologicalParameters
 
-def test_longterm_phase_drift_bound_1000_cycles():
-    """Monitors phase drift accumulation over an extended run to guarantee non-divergence (Gap #5)."""
-    try:
-        from src.sdf_v137_spectral_analysis import SDFV137SpectralAnalyzer
-    except ImportError:
-        import sys
-        sys.path.append("src")
-        from sdf_v137_spectral_analysis import SDFV137SpectralAnalyzer
 
-    analyzer = SDFV137SpectralAnalyzer()
-    # Run long-term analysis to check cumulative phase linearity and jitter bounds
-    diag, raw_data = analyzer.analyze(num_cycles=200)
-    
-    cumulative_phase = raw_data.get('cumulative_phase', np.array([]))
-    assert len(cumulative_phase) > 0, "Cumulative phase array is empty in long-term analysis."
-    
-    # Check strict monotonicity of phase (no backward time loops in lattice metric)
-    phase_diffs = np.diff(cumulative_phase)
-    assert np.all(phase_diffs > 0.0), "Phase non-monotonicity detected in long-term trace."
-    
-    # Verify mean jitter remains well bounded below delta_0
-    assert diag.mean_jitter < 0.2, f"Long-term mean jitter {diag.mean_jitter} exceeds stability ceiling."
+class TestSDFV137LongTermStability(unittest.TestCase):
+    def setUp(self) -> None:
+        params = PhenomenologicalParameters(
+            kappa_transfer=0.0,
+            force_threshold=0.0,
+            force_scale=1.0,
+            inlet_gain=0.2,
+            outlet_gain=0.2,
+            inlet_baseline=0.5,
+            outlet_baseline=0.5,
+            beta_flexo=0.0,
+        )
+        self.simulator = SDFV137CycleSimulator(
+            parameters=params,
+            closure_ratio=0.25,
+        )
+
+    def test_500_cycles_remain_bounded_and_finite(self) -> None:
+        delta_0 = self.simulator.nco.params.delta_0
+        previous_cycle_count = self.simulator.nco.cycle_count
+        leakage_reference = None
+
+        for cycle_number in range(1, 501):
+            summary = self.simulator.run_cycle_until_trigger(max_steps=1000)
+
+            self.assertIn(summary.total_steps, (146, 147))
+            self.assertEqual(summary.cycle_count, previous_cycle_count + 1)
+            self.assertGreaterEqual(summary.final_residual_phase, 0.0)
+            self.assertLess(summary.final_residual_phase, delta_0)
+            self.assertTrue(summary.records)
+            self.assertTrue(summary.records[-1].triggered)
+
+            for value in (
+                summary.mean_effective_leakage,
+                summary.min_effective_leakage,
+                summary.max_effective_leakage,
+                summary.final_residual_phase,
+            ):
+                self.assertTrue(math.isfinite(value))
+
+            if leakage_reference is None:
+                leakage_reference = summary.mean_effective_leakage
+            self.assertAlmostEqual(
+                summary.mean_effective_leakage,
+                leakage_reference,
+                places=12,
+            )
+
+            for record in summary.records:
+                self.assertTrue(math.isfinite(record.unwrapped_phase))
+                self.assertTrue(math.isfinite(record.effective_leakage))
+                self.assertTrue(math.isfinite(record.conductance_in))
+                self.assertTrue(math.isfinite(record.conductance_out))
+                self.assertGreaterEqual(record.conductance_in, 0.0)
+                self.assertLessEqual(record.conductance_in, 1.0)
+                self.assertGreaterEqual(record.conductance_out, 0.0)
+                self.assertLessEqual(record.conductance_out, 1.0)
+
+            previous_cycle_count = summary.cycle_count
+
+
+if __name__ == "__main__":
+    unittest.main()
