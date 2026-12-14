@@ -11,10 +11,17 @@ Usage::
     python scripts/blacklist_check.py            # scan this project
     python scripts/blacklist_check.py --root .   # scan an explicit tree
     python scripts/blacklist_check.py --list     # print the rules
+    python scripts/blacklist_check.py --code-only  # skip Markdown
 
-Exit code is 0 when clean, 1 when any rule fires.  Documents are *not* scanned:
-the errata sections deliberately quote the old values, and they are marked as
-such in the text.
+Exit code is 0 when clean, 1 when any rule fires.
+
+Documents *are* scanned.  Errata sections deliberately quote the old values, so
+a Markdown line may opt out of a specific rule with an inline HTML comment::
+
+    earlier this file printed 49*delta_0 ~ 359.4486 deg <!-- blacklist: allow BL-04 -->
+
+Code lines keep using the comment form (``# blacklist: allow BL-05``).  The
+waiver is per line and per rule: it never disables a rule for a whole file.
 """
 
 from __future__ import annotations
@@ -30,6 +37,11 @@ ROOT_DEFAULT = Path(__file__).resolve().parents[1]
 # Directories that never contain project model code.
 SKIP_DIR_PREFIXES = (".venv", "venv", "env")
 SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".benchmarks", ".vscode", "build", "dist"}
+
+#: File types that carry model claims.  Markdown is scanned because four of the
+#: fourteen rules (BL-01..BL-04) describe numbers that only ever lived in prose.
+CODE_SUFFIXES = (".py",)
+DOC_SUFFIXES = (".md",)
 
 
 @dataclass(frozen=True)
@@ -61,6 +73,7 @@ COMPILED = tuple((rule, re.compile(rule.pattern)) for rule in RULES)
 #: Inline waiver marker. A line may carry ``# blacklist: allow BL-05`` to opt out
 #: of a rule it is deliberately demonstrating or documenting.
 WAIVER_TOKEN = "blacklist: allow"
+RULE_ID_PATTERN = re.compile(r"BL-\d{2}")
 
 
 @dataclass(frozen=True)
@@ -72,19 +85,36 @@ class Violation:
     why: str
 
 
-def iter_sources(root: Path):
-    for path in sorted(root.rglob("*.py")):
+def _skipped(path: Path) -> bool:
+    return any(
+        part in SKIP_DIRS or any(part.startswith(prefix) for prefix in SKIP_DIR_PREFIXES)
+        for part in path.parts
+    )
+
+
+def iter_sources(root: Path, *, include_docs: bool = True):
+    suffixes = CODE_SUFFIXES + (DOC_SUFFIXES if include_docs else ())
+    for path in sorted(root.rglob("*")):
+        if not path.is_file() or path.suffix not in suffixes:
+            continue
         # Skip virtualenvs (like .venv, .venv_312) and system directories
-        if any(part in SKIP_DIRS or any(part.startswith(p) for p in SKIP_DIR_PREFIXES) for part in path.parts):
+        if _skipped(path):
             continue
         yield path
 
 
-def scan(root: Path) -> list[Violation]:
+def waived_rule_ids(line: str) -> set[str]:
+    """Rule ids this line explicitly opts out of via the inline waiver marker."""
+    if WAIVER_TOKEN not in line:
+        return set()
+    return set(RULE_ID_PATTERN.findall(line.split(WAIVER_TOKEN, 1)[1]))
+
+
+def scan(root: Path, *, include_docs: bool = True) -> list[Violation]:
     """Return every blacklist hit under ``root``."""
     hits: list[Violation] = []
     self_path = Path(__file__).resolve()
-    for path in iter_sources(root):
+    for path in iter_sources(root, include_docs=include_docs):
         if path.resolve() == self_path:
             continue  # the rule table itself contains the patterns
         try:
@@ -92,9 +122,7 @@ def scan(root: Path) -> list[Violation]:
         except OSError:
             continue
         for number, line in enumerate(text.splitlines(), start=1):
-            waived: set[str] = set()
-            if WAIVER_TOKEN in line:
-                waived = set(re.findall(r"BL-\d{2}", line.split(WAIVER_TOKEN, 1)[1]))
+            waived = waived_rule_ids(line)
             for rule, regex in COMPILED:
                 if rule.id in waived:
                     continue
@@ -102,7 +130,7 @@ def scan(root: Path) -> list[Violation]:
                     hits.append(
                         Violation(
                             rule=rule.id,
-                            path=str(path.relative_to(root)),
+                            path=path.relative_to(root).as_posix(),
                             line=number,
                             text=line.strip()[:120],
                             why=rule.why,
@@ -115,6 +143,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", type=Path, default=ROOT_DEFAULT)
     parser.add_argument("--list", action="store_true", help="print the rule table")
+    parser.add_argument(
+        "--code-only",
+        action="store_true",
+        help="scan Python only, skipping Markdown errata",
+    )
     args = parser.parse_args(argv)
 
     if args.list:
@@ -122,9 +155,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{rule.id}  {rule.pattern:<40} {rule.why}")
         return 0
 
-    hits = scan(args.root)
+    hits = scan(args.root, include_docs=not args.code_only)
+    scope = "code only" if args.code_only else "code + docs"
     if not hits:
-        print(f"blacklist clean ({len(RULES)} rules, {args.root})")
+        print(f"blacklist clean ({len(RULES)} rules, {scope}, {args.root})")
         return 0
 
     print(f"{len(hits)} blacklist violation(s):", file=sys.stderr)

@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import blacklist_check  # noqa: E402
+import blacklist_check
 
 
 class TestBlacklistGate(unittest.TestCase):
@@ -48,11 +48,64 @@ class TestBlacklistGate(unittest.TestCase):
 
         self.assertEqual([hit.rule for hit in hits], ["BL-09"])
 
+    def test_gate_scans_markdown(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            docs = Path(tmp) / "docs"
+            docs.mkdir()
+            banned_number = "0." + "12831853"
+            (docs / "note.md").write_text(
+                f"the deficit is {banned_number} rad\n",
+                encoding="utf-8",
+            )
+            hits = blacklist_check.scan(Path(tmp))
+
+        self.assertEqual([hit.rule for hit in hits], ["BL-01"])
+        self.assertEqual(hits[0].path, "docs/note.md")
+
+    def test_markdown_waiver_is_per_line_and_per_rule(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            docs = Path(tmp) / "docs"
+            docs.mkdir()
+            banned_number = "0." + "12831853"
+            waived = f"erratum: {banned_number} was wrong <!-- blacklist: allow BL-01 -->\n"
+            unrelated = f"a different rule on the same line: {banned_number}\n"
+            (docs / "waived.md").write_text(waived, encoding="utf-8")
+            (docs / "unwaived.md").write_text(unrelated, encoding="utf-8")
+
+            hits = blacklist_check.scan(Path(tmp))
+
+        self.assertEqual([hit.path for hit in hits], ["docs/unwaived.md"])
+
+    def test_waiver_does_not_disable_other_rules(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            docs = Path(tmp) / "docs"
+            docs.mkdir()
+            banned_path = "/" + "mnt" + "/" + "data"
+            text = f"old output lived in {banned_path} <!-- blacklist: allow BL-01 -->\n"
+            (docs / "mixed.md").write_text(text, encoding="utf-8")
+
+            hits = blacklist_check.scan(Path(tmp))
+
+        self.assertEqual([hit.rule for hit in hits], ["BL-05"])
+
+    def test_code_only_scan_skips_markdown(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            docs = Path(tmp) / "docs"
+            docs.mkdir()
+            banned_number = "0." + "12831853"
+            (docs / "note.md").write_text(banned_number + "\n", encoding="utf-8")
+
+            self.assertEqual(
+                [hit.rule for hit in blacklist_check.scan(Path(tmp))], ["BL-01"]
+            )
+            self.assertEqual(blacklist_check.scan(Path(tmp), include_docs=False), [])
+
     def test_cli_exit_codes(self) -> None:
         script = ROOT / "scripts" / "blacklist_check.py"
 
         clean = subprocess.run(
             [sys.executable, str(script)],
+            check=False,
             capture_output=True,
             text=True,
             timeout=30,
@@ -74,6 +127,7 @@ class TestBlacklistGate(unittest.TestCase):
                     "--root",
                     tmp,
                 ],
+                check=False,
                 capture_output=True,
                 text=True,
                 timeout=30,

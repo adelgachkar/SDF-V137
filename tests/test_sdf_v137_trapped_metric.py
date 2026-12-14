@@ -16,6 +16,7 @@ from sdf_v137_trapped_metric import (
     harmonic_flux_pressure,
     report,
     schwinger_pressure,
+    thermal_drift_bound,
 )
 from src.sdf_v137_nco_cycle import NCOParameters, SDFV137PhaseNCO
 
@@ -47,6 +48,15 @@ class TestTrappedMetric(unittest.TestCase):
         residual = abs(casimir_pressure(gap) + target) / target
         self.assertLess(residual, 1e-9, residual)
         self.assertLess(gap, 1e-6)
+
+    def test_thermal_drift_bound_is_defined(self) -> None:
+        # Regression (2026-12-11): K_BOLTZMANN was written on the MU_0 comment
+        # line, so the whole constant was commented out and this call raised
+        # NameError while the rest of the suite stayed green.  Any public
+        # function that is never called is untested by construction.
+        sigma = thermal_drift_bound()
+        self.assertTrue(math.isfinite(sigma))
+        self.assertGreater(sigma, 0.0)
 
     def test_report_runs(self) -> None:
         data = report()
