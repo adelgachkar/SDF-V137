@@ -1,0 +1,166 @@
+{
+  "documents": {
+    "README.md": {
+      "bytes": 1273,
+      "lines": 37,
+      "min_bytes": 1273,
+      "min_lines": 37,
+      "sha256": "b32f27654a58a8f76d81a6aca57f54577c016cd4bfeb957978b06d16023c9d0b"
+    },
+    "docs/SDF_V137_Audit_Baseline.md": {
+      "bytes": 3752,
+      "lines": 77,
+      "min_bytes": 3752,
+      "min_lines": 77,
+      "sha256": "27777d657a5b7fbd95994913c0d6e46e8a14f149eb8633475f8830ce6a949274"
+    },
+    "docs/SDF_V137_Cavity_NCO_Bridge.md": {
+      "bytes": 920,
+      "lines": 7,
+      "min_bytes": 920,
+      "min_lines": 7,
+      "sha256": "de2f1253bd2bb08cedcead1d692a2544b839f76778a28e99f8542d11f2807672"
+    },
+    "docs/SDF_V137_Contradictions_and_Gaps.md": {
+      "bytes": 17403,
+      "lines": 132,
+      "min_bytes": 17403,
+      "min_lines": 132,
+      "sha256": "8c630c6efa2c698db2d5b785e8d1b68b7a938fe85c3c66f0be5b1dafeef3dc8c"
+    },
+    "docs/SDF_V137_Dynamic_Pressure_Coupling.md": {
+      "bytes": 1618,
+      "lines": 26,
+      "min_bytes": 1618,
+      "min_lines": 26,
+      "sha256": "81e7de7a69ff1ba8e71bfe5f090f13e30d7fed9716658a13880d01b239206c02"
+    },
+    "docs/SDF_V137_Geometric_Derivation.pdf": {
+      "bytes": 9850,
+      "lines": 130,
+      "min_bytes": 9850,
+      "min_lines": 130,
+      "sha256": "b22c931e3d7497f56935ea645bdee05289819518126997baf549a6360706ee3f"
+    },
+    "docs/SDF_V137_Hierarchical_Assembly_and_Quasicrystal_Topology.md": {
+      "bytes": 5526,
+      "lines": 75,
+      "min_bytes": 5526,
+      "min_lines": 75,
+      "sha256": "1e3811b0c819a320a2080096e07e489c14443dd8a49d54045a7c7962b7664b94"
+    },
+    "docs/SDF_V137_Master_Spec.md": {
+      "bytes": 6140,
+      "lines": 118,
+      "min_bytes": 6140,
+      "min_lines": 118,
+      "sha256": "92e88761f1ec9eba19cfd3a38ed6ba4299524c10466982e1bc2c587d655a66e6"
+    },
+    "docs/SDF_V137_Maturity_Roadmap.md": {
+      "bytes": 14508,
+      "lines": 152,
+      "min_bytes": 14508,
+      "min_lines": 152,
+      "sha256": "44e871847948ae7f17f4af6095202172e80afbcb8149d67b637dd582fa4fecac"
+    },
+    "docs/SDF_V137_Parameter_Provenance.md": {
+      "bytes": 3060,
+      "lines": 42,
+      "min_bytes": 3060,
+      "min_lines": 42,
+      "sha256": "72ba2660b714b08f60e33d7f8653546971f5f0fb42a7a0bee515c89c8b8638a5"
+    },
+    "docs/SDF_V137_Rotating_Edge_Wall_Hypothesis.md": {
+      "bytes": 2034,
+      "lines": 45,
+      "min_bytes": 2034,
+      "min_lines": 45,
+      "sha256": "3354806ba3c7c25df5f756ac9fa4e407a74eb5a92c5713ff439bf68e8fb86041"
+    },
+    "docs/SDF_V137_Spectral_Curvature_Coupling.md": {
+      "bytes": 6214,
+      "lines": 69,
+      "min_bytes": 6214,
+      "min_lines": 69,
+      "sha256": "d138db902383e26a56cd8c79521022dcd7d8dddeb9d9a3c6de39a8a178d63ee8"
+    },
+    "docs/SDF_V137_Technical_Review.md": {
+      "bytes": 24648,
+      "lines": 255,
+      "min_bytes": 24648,
+      "min_lines": 255,
+      "sha256": "95bc67fccbfb0022016c1cd2f6d2cfb918fb8e0c1bab388f0a3c639bf27d7289"
+    },
+    "docs/SDF_V137_Trapped_Mass_and_Topological_Invariance.md": {
+      "bytes": 5800,
+      "lines": 95,
+      "min_bytes": 5800,
+      "min_lines": 95,
+      "sha256": "9308b3e79d3986932d4ba6c565cdce1154d7600fcfb19c4345c55617d1c45c82"
+    },
+    "docs/SDF_V137_Trapped_Spacetime_Metric_Equilibrium.md": {
+      "bytes": 0,
+      "lines": 0,
+      "min_bytes": 0,
+      "min_lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/SDF_V137_Trihedral_Active_Edge_Topology.md": {
+      "bytes": 14747,
+      "lines": 178,
+      "min_bytes": 14747,
+      "min_lines": 178,
+      "sha256": "453e1f6562d0189a482229682cb7a48371fb445d892760c06fd55fc48b990355"
+    },
+    "docs/SDF_V137_Trihedral_Doc_Review.md": {
+      "bytes": 11623,
+      "lines": 143,
+      "min_bytes": 11623,
+      "min_lines": 143,
+      "sha256": "2bdd7acbcef2e60fcf778521168b790d3b6d880cfbf5607d7b0aae3b2361467a"
+    },
+    "docs/SDF_V137_Upgrade_Review_2026-12-11.md": {
+      "bytes": 24072,
+      "lines": 257,
+      "min_bytes": 24072,
+      "min_lines": 257,
+      "sha256": "120c681d366de280a5fdb8ce8ab9b92c49935aea9591e9b0951f726c3383b9c4"
+    },
+    "docs/SDF_V137_Valve_Coupling_Node.md": {
+      "bytes": 5331,
+      "lines": 93,
+      "min_bytes": 5331,
+      "min_lines": 93,
+      "sha256": "a2cb3bb6c0b9f791d69bdaac196fa8d658e73dc61ba61af7a5940e29a3051159"
+    },
+    "docs/TEST_REPORT.md": {
+      "bytes": 1271,
+      "lines": 24,
+      "min_bytes": 1271,
+      "min_lines": 24,
+      "sha256": "46732c64869fefdce2ee1bbb94a80710aabb85625722d98adb38b711d597a384"
+    },
+    "docs/Topological Fine-Structure Constant & Lattice Closure Perturbative Correction": {
+      "bytes": 5688,
+      "lines": 139,
+      "min_bytes": 5688,
+      "min_lines": 139,
+      "sha256": "0104cddeb1af8a3d19ed54eb0ecf6ce0915145d74a43f6657ae8f72ebaeb4261"
+    },
+    "docs/predictions/PRED-001-results.md": {
+      "bytes": 3173,
+      "lines": 71,
+      "min_bytes": 3173,
+      "min_lines": 71,
+      "sha256": "2aa29e3faaf35d29be55daaec9f853e12762bea7570feee09ec5a8aec221db0e"
+    },
+    "docs/predictions/PRED-001.md": {
+      "bytes": 6560,
+      "lines": 105,
+      "min_bytes": 6560,
+      "min_lines": 105,
+      "sha256": "74735e93c01bc0c8b6ca04bfc635e4e9ebe37be50e8ade6275c8427caa993be2"
+    }
+  },
+  "policy": "Guard against silent documentation loss. min_bytes/min_lines are the smallest size ever accepted; content may grow or change freely, but it may not shrink unless the baseline is refreshed with --accept-shrink."
+}
