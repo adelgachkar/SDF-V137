@@ -8,11 +8,11 @@
       "sha256": "b32f27654a58a8f76d81a6aca57f54577c016cd4bfeb957978b06d16023c9d0b"
     },
     "docs/SDF_V137_Audit_Baseline.md": {
-      "bytes": 3752,
-      "lines": 77,
-      "min_bytes": 3752,
-      "min_lines": 77,
-      "sha256": "27777d657a5b7fbd95994913c0d6e46e8a14f149eb8633475f8830ce6a949274"
+      "bytes": 3750,
+      "lines": 76,
+      "min_bytes": 3750,
+      "min_lines": 76,
+      "sha256": "121aa2f0541a8becfc3db5fbb2bcc67751569b8ffcd802708764a0cecd7db9f8"
     },
     "docs/SDF_V137_Cavity_NCO_Bridge.md": {
       "bytes": 920,
@@ -34,6 +34,13 @@
       "min_bytes": 1618,
       "min_lines": 26,
       "sha256": "81e7de7a69ff1ba8e71bfe5f090f13e30d7fed9716658a13880d01b239206c02"
+    },
+    "docs/SDF_V137_Five_Tetrahedra_Cluster_Dynamics.md": {
+      "bytes": 6159,
+      "lines": 74,
+      "min_bytes": 6159,
+      "min_lines": 74,
+      "sha256": "c692e56c0f7cc2fc2a62755bd785ea94c8f3e47d098ca5743e4fe40e84100145"
     },
     "docs/SDF_V137_Geometric_Derivation.pdf": {
       "bytes": 9850,
