@@ -9,7 +9,7 @@ This document provides the theoretical and computational derivation of trapped r
 ## 2. Asymmetric Coupling Across the Bisector Plane $\Pi_0$
 
 In the 5-tetrahedron cluster, the geometric frustration deficit angle is given by:
-$$\delta_0 = 2\pi - 5\theta_d \approx 0.12831853 \text{ rad}$$
+$$\delta_0 = 2\pi - 5\theta_d \approx 0.12831853 \text{ rad}$$ <!-- blacklist: allow BL-01 -->
 *(erratum 2026-12-08: the correct value is `0.128388220476` rad — see §6.1)*
 where $\theta_d = \arccos(1/3) \approx 1.23095942 \text{ rad}$.
 
@@ -20,7 +20,7 @@ $$g_{\text{reverse}} = \max\left(0, g_0 - \kappa \tanh(\Delta P)\sin(\theta_d)\r
 ### Nyquist-Shannon Lattice Capacity Bounding
 
 Rather than choosing $\kappa$ arbitrarily, the saturation limit is strictly constrained by the total phase capacity per abacus cycle:
-$$C_{\text{Nyquist}} = \frac{\Phi_{\text{trigger}}}{\delta_0} = \frac{6\pi}{\delta_0} \approx 146.880 \text{ steps}$$
+$$C_{\text{Nyquist}} = \frac{\Phi_{\text{trigger}}}{\delta_0} = \frac{6\pi}{\delta_0} \approx 146.880 \text{ steps}$$ <!-- blacklist: allow BL-03 -->
 *(erratum 2026-12-08: the correct value is `146.816864` steps — see §6.1)*
 This bounds the maximum phase transfer rate across any lattice valve face, establishing a natural cutoff that prevents unphysical high-frequency runaway.
 
@@ -65,8 +65,8 @@ Because the $6\pi$ reset mechanism requires a complete topological winding aroun
 
 | Quantity | As printed | Correct value | Note |
 | :--- | :--- | :--- | :--- |
-| `δ₀` | `0.12831853` | `0.128388220476` | digits transposed; the offset error is 5.4e-5 rad |
-| `C_Nyquist` | `146.880` | `146.816864130` | inconsistent with the code and with its own `δ₀` |
+| `δ₀` | `0.12831853` | `0.128388220476` | digits transposed; the offset error is 5.4e-5 rad <!-- blacklist: allow BL-01 --> |
+| `C_Nyquist` | `146.880` | `146.816864130` | inconsistent with the code and with its own `δ₀` <!-- blacklist: allow BL-03 --> |
 
 ### 6.2 The “topological immunity” theorem in §4 is refuted by simulation
 
