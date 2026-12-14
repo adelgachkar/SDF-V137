@@ -4,3 +4,5 @@ __pycache__/
 *.zip
 *.tar.gz
 results/*.zip
+.ruff_cache/
+.pytest_cache/

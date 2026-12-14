@@ -81,7 +81,8 @@ HBAR = 1.054_571_817e-34           # J s
 E_CHARGE = 1.602_176_634e-19       # C
 M_ELECTRON = 9.109_383_7015e-31    # kg
 EPSILON_0 = 8.854_187_8128e-12     # F / m
-MU_0 = 1.256_637_062_12e-6         # H / mK_BOLTZMANN = 1.380_649e-23         # J / K
+MU_0 = 1.256_637_062_12e-6         # H / m
+K_BOLTZMANN = 1.380_649e-23        # J / K
 
 
 def vacuum_impedance() -> float:
@@ -125,11 +126,13 @@ def curvature_pressure(
     The Regge curvature is localized on the hinge, so the pressure it exerts on
     the cavity scales with the *relative* deficit excess:
 
-        P_curv = -stiffness * (delta_0 / L_p^2) * (delta_eff - delta_0)/delta_0
+        P_curv = -stiffness * (hbar c / L_p^4) * (delta_eff - delta_0)/delta_0
 
-    ``stiffness`` carries the (unproven) substrate polarization response in
-    units of the Planck stress, hbar c / L_p^4.  With ``delta_eff = delta_0``
-    the hinge is unstrained and the term vanishes.
+    ``stiffness`` is dimensionless and carries the (unproven) substrate
+    polarization response in units of the Planck stress, hbar c / L_p^4; the
+    earlier docstring wrote ``delta_0 / L_p^2``, which is not what the code
+    computes and is dimensionally inconsistent with the returned pascals.
+    With ``delta_eff = delta_0`` the hinge is unstrained and the term vanishes.
     """
     if delta_eff is None:
         delta_eff = deficit_angle()

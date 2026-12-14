@@ -1,6 +1,11 @@
+# Runtime dependencies of the SDF-V137 package (mirror of pyproject.toml [project].dependencies).
 numpy>=1.26.4,<2.0.0
-scipy>=1.12.0
-pandas>=2.1.0,<2.2.3
-zarr>=2.16.1,<2.18.0
-numcodecs>=0.12.1,<0.13.0
+scipy>=1.13.0
+
+# Test runner. `zarr`, `pandas` and `numcodecs` were removed on 2026-12-11: nothing in this
+# repository imports them, and zarr's auto-loaded pytest plugin aborts collection under numpy 1.x
+# (`AttributeError: module 'numpy.dtypes' has no attribute 'StringDType'`).
 pytest>=8.0.0
+
+# Plotting scripts under scripts/ and the two demo scripts need matplotlib.
+matplotlib>=3.8

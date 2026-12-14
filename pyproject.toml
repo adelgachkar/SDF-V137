@@ -20,6 +20,9 @@ dependencies = [
 dev = [
     "pytest>=8.0.0"
 ]
+plots = [
+    "matplotlib>=3.8"
+]
 
 [tool.pytest.ini_options]
 minversion = "8.0"
