@@ -1,93 +1,210 @@
 # NODE SPECIFICATION: SDF-V137-NODE-04
 
-## Title: Anti-Correlated Dynamic Valve Coupling & Flexoelectric Gate Modulation
+## Phase-Dependent Cavity Storage, Delayed Pressure-Wave Feedback and Valve Coupling
 
----
+- Node ID: `SDF_V137_VALVE_COUPLING_04`
+- Parent system: SDF-V137 five-tetrahedral cluster and proposed quasicrystalline substrate.
+- Status: Proposed consolidated mechanism specification; not a claim that the complete cycle is implemented or experimentally established.
+- Revision basis: Existing project specifications, clarified by the author's mechanism description of 2026-12-17.
+- Purpose: State the proposed causal cycle in one place, distinguish its phases and pressure variables, and separate existing equations from constitutive relations not yet specified.
 
-### 1. NODE IDENTIFICATION & SCOPE
+## 1. Scope and provenance
 
-* **Node ID:** `SDF_V137_VALVE_COUPLING_04`
-* **Parent System:** `SDF-V137 Topological Lattice Closure & Polar Jet Mechanics`
-* **Module Role:** Dynamic boundary gating, peristaltic feedback, and flexoelectric impedance control.
-* **Baseline Compliance:** Compatible with `docs/SDF_V137_Master_Spec.md` sign convention:
-  $$\eta_{\text{eff}} = \eta_0 (1 - \xi c), \quad \xi = \frac{\delta_0}{2\pi} \approx 0.02043362, \quad c \equiv \frac{\delta_0 - \delta_{\text{eff}}}{\delta_0} > 0$$
+This node describes a proposed storage-and-transfer process with flow inertia, phase-dependent inlet/outlet gating, and finite-delay pressure feedback. It is not equivalent to an instantaneous scalar conductance or passive diffusion on a graph.
 
----
+The mechanism draws on existing repository descriptions:
 
-### 2. STATE VARIABLES & DYNAMIC DEGREES OF FREEDOM
+- `SDF_V137_Hierarchical_Assembly_and_Quasicrystal_Topology.md`, Phase 3: cavity breathing and sequential phase delays among five tetrahedral cavities; Phase 4: reactive memory.
+- Earlier versions of this node specification: internal/external pressure, transferred discharge pressure, inlet/outlet conductances, push-pull response and strain-gradient impedance modulation.
+- `SDF_V137_Trapped_Mass_and_Topological_Invariance.md`, section 3 and its errata: a stored-energy variable and a candidate accumulation/leakage law, with known limitations.
+- `SDF_V137_Cavity_NCO_Bridge.md`: an existing event-delay representation, not the full pressure-feedback dynamics.
+- `SDF_V137_Master_Spec.md`: geometric gap and nominal leakage conventions.
 
-1. **Geometric Gap Angle:**
-   $$\delta(t) \in (0, 2\pi - 5\theta), \quad \delta_0 = 2\pi - 5\arccos(1/3) \approx 0.12838822 \text{ rad} \ (7.3561^\circ)$$
-2. **Normalized Closure Parameter:**
-   $$c(t) = \frac{\delta_0 - \delta(t)}{\delta_0}$$
-3. **Pressure Fields:**
-   * $P_{\text{int}}(t)$: Internal cluster reactive pressure.
-   * $P_{\text{ext}}(t)$: External confining/packing pressure.
-   * $\Delta P_{\text{tr}}(t)$: Transferred fractional discharge pressure recycled toward the inlet port.
-4. **Dimensionless Valve Conductances (Aperture State):**
-   * $g_{\text{in}}(t) \in [0, 1]$: Effective opening/conductance of the inlet port ($T_0$).
-   * $g_{\text{out}}(t) \in [0, 1]$: Effective opening/conductance of the outlet/leakage port ($T_4$).
-5. **Effective Electric Flux Carrier:**
-   $$\Phi_E(t) \quad \text{[A.U. / Coulomb equivalent]}$$
+The clarification here connects those components into a causal narrative. It does not retroactively establish the validity of their equations or supply missing numerical coefficients.
 
----
+## 2. Geometry and distinct meanings of capacity
 
-### 3. GOVERNING DYNAMICS: ANTI-CORRELATED PUSH-PULL COUPLING
+Retain the local five-tetrahedral geometric baseline:
 
-#### 3.1. Net Driving Forces
+\[
+\theta_d=\arccos(1/3),\qquad
+\delta_0=2\pi-5\theta_d\approx0.128388220476\;\mathrm{rad},
+\]
+\[
+\xi=\frac{\delta_0}{2\pi},\qquad
+c=\frac{\delta_0-\delta_{\mathrm{eff}}}{\delta_0}.
+\]
 
-The total forward actuation force at the inlet boundary couples external confining pressure and recycled discharge pressure:
-$$F_{\text{in}}(t) = \Delta P_{\text{ext}}(t) + \kappa_{\text{tr}} \Delta P_{\text{tr}}(t)$$
-where $\kappa_{\text{tr}} \in (0, 1)$ is the structural transfer feedback efficiency across the central $AB$ axis.
+For the nominal closure range, use `0 <= c <= 1`; any opening beyond the nominal gap is a separately declared extension of that range. The five-tetrahedral assembly is a model premise, not a derivation of the physical substrate.
 
-#### 3.2. Differential Valve Response (Push-Pull Gating)
+Three capacities must not be conflated:
 
-The state transitions of the inlet and outlet ports exhibit strict anti-correlated behavior under forward drive:
-$$\frac{\partial g_{\text{in}}}{\partial F_{\text{in}}} > 0 \implies \text{Inlet dilation (opening)}$$
-$$\frac{\partial g_{\text{out}}}{\partial F_{\text{in}}} < 0 \implies \text{Outlet constriction (pinching)}$$
+1. **Phase-count capacity:** `C_phi = 6*pi/delta_0`, conditional on the existing three-turn NCO trigger premise.
+2. **Stored-energy capacity:** the author's proposed finite energy accommodation of a cavity, associated with its volume, narrow internal harmonic band, and admissible deformation/excitation state. Denote this provisionally by `E_cap`. No universal formula such as `E_cap = constant * volume` is asserted here.
+3. **Transfer capacity:** the energy or other declared transported quantity that a port/path can pass per declared transition interval. It is not automatically equal to either capacity above.
 
-#### 3.3. Phenomenological State Equations
+A finite operating capacity does not by itself prescribe hard clipping, destruction of excess input, or a particular overflow law. In this proposed mechanism, continued inertial flow can instead change pressure, deformation and valve state, transferring the disturbance onward.
 
-$$g_{\text{in}}(t) = g_{\text{in}, 0} + \lambda_{\text{in}} \tanh\left( \frac{F_{\text{in}}(t) - F_{\text{th}}}{\sigma_F} \right)$$
-$$g_{\text{out}}(t) = g_{\text{out}, 0} - \lambda_{\text{out}} \tanh\left( \frac{F_{\text{in}}(t) - F_{\text{th}}}{\sigma_F} \right)$$
+## 3. State and causal bookkeeping
 
-* **Condition:** When forward pressure increases, the inlet opens ($g_{\text{in}} \uparrow$) while the discharge port simultaneously closes ($g_{\text{out}} \downarrow$), preventing leakage during cluster ingestion.
+The proposed complete unit must distinguish:
 
----
+- cavity energy `E` and volume `V`;
+- internal harmonic phase `phi` and the phase of receiving cavities;
+- internal pressure `P_int` and external/confining pressure `P_ext`;
+- local pressure differences across each port, distinct from the global forward-drive parameter;
+- flow momentum or a corresponding inertial flow state; momentum is not itself energy;
+- inlet/outlet states `g_in`, `g_out` in `[0,1]`;
+- propagating compression and pressure-deficit disturbances, including their arrival and coupling to the receiving state;
+- stored deformation and other energy channels, if those are included in the control volume.
 
-### 4. FLEXOELECTRIC GRADIENT MODULATION
+The five-cavity sequence is retained. The inlet region and outlet region are roles in that coupled sequence, not a claim that the entire cluster has only two cavities. The earlier port labels `T_0` and `T_4` identify input/output roles; a complete port-to-cavity and inter-cluster incidence map remains to be specified.
 
-#### 4.1. Strain Gradient Tensor Coupling
+An index `n` may label predecessor-to-successor events. Any continuous `t` used in the inherited response formulas below is an effective parametrization, not an assumption of an external absolute clock. A delay means a causal separation between emission and arrival; its conversion to seconds requires a separate clock map.
 
-In addition to mechanical aperture deformation, the inhomogeneous strain gradient $\nabla \boldsymbol{\varepsilon}$ induces an effective internal electric polarization:
-$$P_i^{\text{flexo}} = \mu_{ijkl} \frac{\partial \varepsilon_{jk}}{\partial x_l}$$
-where $\mu_{ijkl}$ represents the phenomenological flexoelectric tensor of the tetrahedral frame.
+## 4. Proposed causal cycle
 
-#### 4.2. Barrier Potential & Transport Impedance
+### 4.1 Intake near the receptive trough
 
-The flexoelectric field dynamically lowers or raises the electrostatic transport barrier at the ports:
-$$R_{\text{in}}(t) \propto \frac{1}{g_{\text{in}}(t) \left(1 + \beta_{\text{flexo}} \|\nabla \varepsilon_{\text{in}}(t)\|\right)}$$
-$$R_{\text{out}}(t) \propto \frac{1}{g_{\text{out}}(t) \left(1 - \beta_{\text{flexo}} \|\nabla \varepsilon_{\text{out}}(t)\|\right)}$$
+Inlet selection is jointly determined by two conditions:
 
-* **Inlet Facilitation:** Planar flattening
-($70.53^\circ \to 72^\circ$)
- maximizes local curvature gradient toward $T_0$, reducing effective input impedance ($R_{\text{in}} \downarrow$).
-* **Discharge Choking:** Discharge pressure drop relaxes the local gradient at $T_4$, elevating exit impedance and choking leakage ($R_{\text{out}} \uparrow$).
+1. The side from which the external pressure drive acts identifies the candidate receiving cavity or port.
+2. The rotating harmonic trough reaches that same candidate cavity at the time of intake.
 
----
+Neither pressure magnitude alone nor trough phase alone determines inlet opening. In the proposed cycle, their directional and phase coincidence enables intake. The inlet role is therefore direction- and phase-dependent, rather than an unconditional property of a permanently designated cavity. The flow changes the stored state while the internal harmonic advances. Other cavities can already be occupied and participating in their own phase cycles.
 
-### 5. LATTICE LEAKAGE CONSISTENCY
+### 4.2 End of filling: inertial continuation and inlet closure
 
-The effective leakage factor $\eta_{\text{eff}}$ is directly driven by the instantaneous outlet conductance:
-$$\eta_{\text{eff}}(t) = \eta_0 \cdot g_{\text{out}}(t)$$
-During maximum forward compression and flattening ($c(t) \to c_{\max} > 0$):
-$$g_{\text{out}} \to 1 - \xi c(t) \implies \eta_{\text{eff}}(t) = \eta_0 (1 - \xi c(t)) < \eta_0$$
-This guarantees that structural closure monotonically suppresses leakage losses, conserving phase flux along the primary central transmission channel $AB$.
+As the receiving cavity approaches its pressure peak, the incoming stream does not stop instantaneously. The momentum of the trailing flow can produce additional compression and pressure rise. In the author's proposed sequence, this pressure response closes the inlet.
 
----
+This is a phase-dependent end-of-intake process. It must not be represented by an all-cycle rule saying that every increase of pressure always opens the inlet. It also must not be represented by deleting the incoming energy at a numerical ceiling.
 
-### 6. VERIFICATION CRITERIA & AUDIT TESTS
+### 4.3 Delayed compression-front transfer and outlet opening
 
-* [ ] **Test 1 (Phase Shift):** Verify that $\text{sign}(\dot{g}_{\text{in}}) = -\text{sign}(\dot{g}_{\text{out}})$ holds identically across the full peristaltic beat cycle.
-* [ ] **Test 2 (Conservation):** Ensure that total instantaneous flux satisfies $\Phi_{\text{in}}(t) - \Phi_{\text{out}}(t) = \frac{d}{dt} \Phi_{\text{cluster}}(t)$.
-* [ ] **Test 3 (Sign Integrity):** Enforce $\eta_{\text{eff}} \le \eta_0$ for all $c \ge 0$, maintaining exact agreement with the authoritative baseline in `docs/SDF_V137_Master_Spec.md`.
+Inlet closure launches a pressure disturbance into the coupled structure. It reaches the outlet cavity/region after a nonzero causal delay.
+
+The receiving outlet cavity is not assumed to be empty: it is already filled and cycling. In the proposed operating regime, arrival of the front coincides with a suitable peak phase there and assists outlet opening and discharge after intake filling.
+
+The required phase relationship is an operating hypothesis to be modeled, not something that follows automatically from naming a delay. Local phases, path delay and valve response jointly determine whether a pulse opens, closes or fails to actuate a port.
+
+### 4.4 Discharge and outlet closure
+
+During discharge, stored energy is transferred onward. After depletion of the relevant stored state, the outflow can continue by inertia. The associated pressure deficit/suction closes the outlet in the proposed cycle.
+
+### 4.5 Delayed pressure-deficit return and renewed intake
+
+The pressure-deficit disturbance propagates toward the inlet region. Its arrival during the receptive trough assists inlet reopening and renewed filling. This completes the proposed sequence.
+
+The qualitative sequence is:
+
+`trough/intake -> filling -> peak/inlet closure -> delayed compression front -> outlet opening/discharge -> inertial pressure deficit/outlet closure -> delayed return -> trough/intake`.
+
+This sequence does not require two ports to switch instantaneously or to have exactly opposite time derivatives at every intermediate instant. Transient overlap and both-closed intervals must be determined by the eventual dynamics rather than excluded by an unsupported identity.
+
+## 5. Pressure sign and the inherited push-pull response
+
+The earlier specification defines a pressure-like forward drive:
+
+\[
+F_{\mathrm{in}}(t)=\Delta P_{\mathrm{ext}}(t)
+ +\kappa_{\mathrm{tr}}\Delta P_{\mathrm{tr}}(t).
+\]
+
+Here `Delta P_tr` is the transferred pressure contribution toward the inlet. It must be given a sign convention when an actual geometry is implemented. The name `F_in` does not establish SI force units without an area/normalization map.
+
+The existing candidate response is:
+
+\[
+g_{\mathrm{in}}=\operatorname{clip}_{[0,1]}
+\left[g_{\mathrm{in},0}+\lambda_{\mathrm{in}}
+\tanh\left(\frac{F_{\mathrm{in}}-F_{\mathrm{th}}}{\sigma_F}\right)\right],
+\]
+\[
+g_{\mathrm{out}}=\operatorname{clip}_{[0,1]}
+\left[g_{\mathrm{out},0}-\lambda_{\mathrm{out}}
+\tanh\left(\frac{F_{\mathrm{in}}-F_{\mathrm{th}}}{\sigma_F}\right)\right].
+\]
+
+These equations preserve the earlier phenomenological intake-facilitating response and match the candidate tanh form in `src/sdf_v137_valve_node.py`. The master specification also presents a clipped linear candidate; the two forms should not be described as the same implemented equation.
+
+Interpreting the candidate as a response within the intake-facilitating regime does not make it a complete switched-phase law. Internal peak pressure closing the inlet is not the same variable and stage as an increase in external forward drive facilitating intake. A phase/history-dependent extension must implement this distinction explicitly. No unprovided thresholds or fitted phase windows are introduced in this revision.
+
+## 6. Energy, flow inertia and delayed feedback
+
+There is already an energy-state proposal in `SDF_V137_Trapped_Mass_and_Topological_Invariance.md`; stored energy is not an entirely absent concept in the project. Its errata also identify a problem with using a signed coupling output as an energy injection term.
+
+For a completed implementation, define the control volume and count energy changes without double counting. A suitable bookkeeping requirement, not a new constitutive law, is:
+
+`change in stored energy = energy entering - energy leaving - work delivered to the surroundings`.
+
+The terms must be disjoint. If pressure-wave energy, heat or mechanical work is already included in an outgoing term, it must not be subtracted again. Stored energy must include whichever inertial, internal-mode and deformation channels the chosen control volume actually contains.
+
+In the proposed cycle:
+
+- trailing inflow carries kinetic energy as well as momentum;
+- compression can transfer that energy to internal modes/deformation and to a traveling pressure disturbance;
+- discharge and the returning pressure-deficit disturbance redistribute energy and momentum through the coupled cavities and substrate;
+- signed pressure, phase count and signed scalar transport are not automatically energy in joules.
+
+The existing energy-state proposal should therefore be connected to the valve/inertial states, not replaced by the claim that no storage variable has ever been proposed.
+
+## 7. Strain-gradient modulation and leakage
+
+Retain the earlier optional, phenomenological flexoelectric-like coupling:
+
+\[
+P_i^{\mathrm{flexo}}=\mu_{ijkl}\partial_l\varepsilon_{jk}.
+\]
+
+The earlier impedance candidates are:
+
+\[
+R_{\mathrm{in}}\propto
+\left[g_{\mathrm{in}}(1+\beta_{\mathrm{flexo}}
+\|\nabla\varepsilon_{\mathrm{in}}\|)\right]^{-1},
+\]
+\[
+R_{\mathrm{out}}\propto
+\left[g_{\mathrm{out}}(1-\beta_{\mathrm{flexo}}
+\|\nabla\varepsilon_{\mathrm{out}}\|)\right]^{-1}.
+\]
+
+These candidates require the relevant factors to remain positive. Their coefficients, units and mapping to a physical substrate are not derived here. The earlier statement associating flattening from approximately 70.53 degrees toward 72 degrees with inlet facilitation remains a proposed geometric interpretation, not an established maximum of a computed strain-gradient field.
+
+Keep the nominal geometric leakage baseline distinct from discharge timing:
+
+\[
+\eta_{\mathrm{geom}}=\eta_0(1-\xi c),\qquad \eta_0=1/15.
+\]
+
+For `0 <= c <= 1`, this reproduces the master-specification closure convention: increasing closure lowers the nominal geometric leakage factor.
+
+The earlier relation `eta_eff = eta_0 * g_out` is a separate proposed conductance-to-leakage mapping. It equals the geometric expression only when `g_out = 1 - xi*c` in the state being compared. It is not automatically an identity throughout the delayed opening/closing cycle. Do not silently multiply the two factors or equate every intentional discharge with parasitic leakage. A complete implementation must declare which quantity each leakage/output channel represents.
+
+## 8. What existing code does and does not establish
+
+- `sdf_v137_nco_cycle.py` advances the reference phase and retains overshoot at its trigger. It is not a cavity energy/momentum solver.
+- `sdf_v137_valve_node.py` contains geometry, nominal leakage and candidate pressure/impedance responses. Those components are relevant but do not assemble the entire cycle by themselves.
+- `sdf_v137_cavity_nco_bridge.py` schedules delayed trigger delivery. Delivery alone does not feed a physical pressure wave back into the NCO or valve state.
+- `sdf_v137_asymmetric_coupling.py` constrains its coupling coefficient using a parameter named `saturation_limit`. Its output is still proportional to the drive at large drive; it is not a hard energy/throughput ceiling or a storage-and-overflow law.
+- A passive scalar graph test of that last function is not a test of the complete mechanism specified in section 4.
+
+Thus distinguish three claims: a component is described in a document; a candidate equation exists; the coupled mechanism is implemented and checked. None implies the next automatically.
+
+## 9. Next implementation and verification targets
+
+Use the cycle above as the mechanism to be formalized, not a list of ideas that the author has not supplied. Remaining quantitative choices include the pressure-energy-volume relation, flow-inertia state, valve transition relation, causal path delays, coupling normalization and exact port incidence. These must be declared as choices rather than inferred uniquely from the angular deficit.
+
+Checks for a coupled implementation should include:
+
+- [ ] Account for the declared stored-energy capacity without silently deleting overflow energy.
+- [ ] Reproduce intake closure from inertial overpressure in the appropriate phase.
+- [ ] Reproduce outlet actuation from delayed arrival at an already occupied receiving cavity.
+- [ ] Reproduce discharge termination and pressure-deficit-assisted inlet reopening.
+- [ ] Check how detuning the delay/phase relation changes or destroys the cycle; do not impose successful synchronization by definition.
+- [ ] Verify energy and momentum exchange, including waves and the substrate or reservoirs that are modeled.
+- [ ] Recover the inherited geometric leakage baseline in its stated comparison regime.
+- [ ] Demonstrate a bounded cycle or identify instability; do not assume a limit cycle merely because gating is periodic.
+- [ ] Only then test the same unit on specified multi-cavity and quasicrystalline graphs with size, boundary and orientation controls.
+
+This document proposes a mechanism and an implementation target. It does not by itself derive alpha, c, G, galactic rotation curves or horizon behavior, and it does not assert that periodic operation is energy-free.

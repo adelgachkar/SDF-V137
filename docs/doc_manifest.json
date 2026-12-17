@@ -134,11 +134,11 @@
       "sha256": "120c681d366de280a5fdb8ce8ab9b92c49935aea9591e9b0951f726c3383b9c4"
     },
     "docs/SDF_V137_Valve_Coupling_Node.md": {
-      "bytes": 5331,
-      "lines": 93,
-      "min_bytes": 5331,
-      "min_lines": 93,
-      "sha256": "a2cb3bb6c0b9f791d69bdaac196fa8d658e73dc61ba61af7a5940e29a3051159"
+      "bytes": 15272,
+      "lines": 210,
+      "min_bytes": 15272,
+      "min_lines": 210,
+      "sha256": "788d7a08ccf82195e399a3e0676c4917333467e35aa83f34e8a8f6c853c20bdc"
     },
     "docs/TEST_REPORT.md": {
       "bytes": 3076,
