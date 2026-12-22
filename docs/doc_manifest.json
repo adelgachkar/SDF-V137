@@ -154,6 +154,13 @@
       "min_lines": 139,
       "sha256": "0104cddeb1af8a3d19ed54eb0ecf6ce0915145d74a43f6657ae8f72ebaeb4261"
     },
+    "docs/design-notes/SDF_V137_Five_Tetrahedra_Cluster_Dynamics.txt": {
+      "bytes": 22665,
+      "lines": 144,
+      "min_bytes": 22665,
+      "min_lines": 144,
+      "sha256": "9a45ce8456072ec8d29810227020502456b827a7fec93745be9db05e6ac2987d"
+    },
     "docs/predictions/PRED-001-results.md": {
       "bytes": 3173,
       "lines": 71,
