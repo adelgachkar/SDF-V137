@@ -65,7 +65,9 @@ def coherent_phase_family(analysis,references):
         own.append(float(eigen[-1])/2)
         for k in range(j+1,N):
             K=slice(1+2*k,3+2*k);pairs[j,k]=pairs[k,j]=np.linalg.norm(G[J,K],2)
-    E0=float(G[0,0]/2)
+    # Reduce the shared initial column directly: Gram GEMM rounding can
+    # depend on family width, even when that column is bitwise identical.
+    E0=.5*math.fsum(float(v)*float(v) for v in factor[:,0])
     ceiling=math.fsum([E0,*cross,*own,*[pairs[j,k] for j in range(N) for k in range(j+1,N)]])
     if not math.isfinite(ceiling):raise FloatingPointError('joint phase energy scale unresolved')
     return CoherentPhaseFamily(refs,models[0].initial_content,models[0].initial_center_state,

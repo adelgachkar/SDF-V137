@@ -1,5 +1,6 @@
 """Independent full-history integrals and exact finite-tone controls."""
 import unittest
+import math
 import numpy as np
 from scipy.integrate import quad
 from test_constrained_delay_energy import geometry,histories
@@ -206,6 +207,18 @@ class MultitoneTests(unittest.TestCase):
         k,E=direct_residual(a,refs,phases)
         np.testing.assert_allclose(multitone_residual_content(b,phases),k,atol=1e-17)
         self.assertLess(E,b.uniform_excess_ceiling)
+
+    def test_25_interleaved_groups_use_identical_scalar_initial_energy(self):
+        a=state();refs=tones(a.geometry,(.7,.8,.7,.9))
+        bound=multitone_content_bound(a,refs)
+        initial=bound.group_families[0].factor[:,0]
+        expected=.5*math.fsum(float(v)*float(v) for v in initial)
+        for family in bound.group_families:
+            np.testing.assert_array_equal(family.factor[:,0],initial)
+            self.assertEqual(family.initial_excess_energy,expected)
+        self.assertEqual(bound.initial_excess_energy,expected)
+        reverse=multitone_content_bound(a,refs[::-1])
+        self.assertEqual(reverse.initial_excess_energy,expected)
 
 
 if __name__=='__main__':unittest.main(verbosity=2)

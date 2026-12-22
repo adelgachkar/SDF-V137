@@ -1,5 +1,6 @@
 """Joint relative-phase accounting without independent-energy assumptions."""
 import unittest
+import math
 import numpy as np
 from test_constrained_delay_energy import geometry,histories
 from test_forced_content_budget import state,sealed_tents
@@ -185,6 +186,15 @@ class CoherentFamilyTests(unittest.TestCase):
         self.assertEqual(fam.gram.shape,(7,7));self.assertEqual(fam.pair_interaction_bounds.shape,(3,3))
         self.assertAlmostEqual(coherent_residual_energy(fam,phases),old.residual_excess_energy,delta=3e-19)
         self.assertLessEqual(coherent_residual_energy(fam,phases),fam.uniform_excess_ceiling)
+
+    def test_25_initial_energy_reduction_is_independent_of_family_width(self):
+        a=state();r1,r2=patterns(a.geometry)
+        families=[coherent_phase_family(a,refs) for refs in ((r1,),(r1,r2),(r1,r2,r1))]
+        initial=families[0].factor[:,0]
+        expected=.5*math.fsum(float(v)*float(v) for v in initial)
+        for family in families:
+            np.testing.assert_array_equal(family.factor[:,0],initial)
+            self.assertEqual(family.initial_excess_energy,expected)
 
 
 if __name__=='__main__':unittest.main(verbosity=2)
