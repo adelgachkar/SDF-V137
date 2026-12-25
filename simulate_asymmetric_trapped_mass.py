@@ -23,17 +23,18 @@ import numpy as np
 PROJECT_ROOT = Path(__file__).resolve().parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
-from src.sdf_v137_asymmetric_coupling import asymmetric_coupling, ValveParameters
+from src.sdf_v137_asymmetric_coupling import THETA_D, asymmetric_coupling, ValveParameters
+from src.sdf_v137_constants import C_LIGHT as C_PHASE
 from src.sdf_v137_cycle_simulator import SDFV137CycleSimulator
+from src.sdf_v137_constants import PHI_0
 from src.sdf_v137_valve_node import PhenomenologicalParameters
 
 N_CYCLES = 100
-C_PHASE = 299_792_458.0          # m/s, reference conversion only
 E_REF = 1.0e-12                  # J, illustrative reference energy
 ETA_TRAP = 0.07 * E_REF          # J per cycle per normalized flux unit
 GAMMA_LEAK = 0.025               # per cycle
 BETA_DISPERSION = 2.0e-5         # fractional shift per E/E_ref
-ALPHA_ASYM = math.acos(1.0 / 3.0)  # tetrahedral dihedral angle theta_d
+ALPHA_ASYM = THETA_D  # tetrahedral dihedral angle theta_d
 
 
 def _cycle_simulator():
@@ -82,7 +83,7 @@ def run_simulation(num_cycles: int = N_CYCLES):
         E = np.zeros(num_cycles + 1)
         for i in range(num_cycles):
             nsteps = summaries[i].total_steps
-            dt = nsteps / 146.816864  # one NCO cycle is the time unit
+            dt = nsteps / PHI_0  # one NCO cycle is the time unit
             decay = math.exp(-GAMMA_LEAK * dt)
             E[i+1] = E[i] * decay + ETA_TRAP * delta[i] * (1.0-decay) / GAMMA_LEAK
         return E[1:]

@@ -7,13 +7,20 @@ optional phenomenological valve/pressure relations.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from math import acos, isfinite, pi
+from math import isfinite, pi
+
+from src.sdf_v137_constants import DELTA_0, ETA_0, THETA_D
+from src.sdf_v137_provenance import field as provenance_field
 
 
 @dataclass(frozen=True)
 class Geometry:
-    theta: float = acos(1.0 / 3.0)
-    delta_0: float = 2.0 * pi - 5.0 * acos(1.0 / 3.0)
+    theta: float = provenance_field(
+        "G", "regular tetrahedron dihedral angle arccos(1/3)", "rad", "(0, pi)", default=THETA_D
+    )
+    delta_0: float = provenance_field(
+        "G", "5-tetrahedron closure deficit 2*pi - 5*theta", "rad", "(0, 2*pi)", default=DELTA_0
+    )
 
     @property
     def xi(self) -> float:
@@ -34,14 +41,16 @@ class ValveState:
 
 @dataclass(frozen=True)
 class PhenomenologicalParameters:
-    kappa_transfer: float
-    force_threshold: float
-    force_scale: float
-    inlet_gain: float
-    outlet_gain: float
-    inlet_baseline: float
-    outlet_baseline: float
-    beta_flexo: float
+    """Phenomenological valve controls (structural hypotheses, not measurements)."""
+
+    kappa_transfer: float = provenance_field("H", "phenomenological transfer coupling", "1", "unbounded")
+    force_threshold: float = provenance_field("H", "valve activation threshold", "drive", "unbounded")
+    force_scale: float = provenance_field("P", "positive activation scale", "drive", "(0, inf)")
+    inlet_gain: float = provenance_field("H", "phenomenological inlet gain", "1", "[0, 1]")
+    outlet_gain: float = provenance_field("H", "phenomenological outlet gain", "1", "[0, 1]")
+    inlet_baseline: float = provenance_field("H", "phenomenological inlet baseline", "1", "[0, 1]")
+    outlet_baseline: float = provenance_field("H", "phenomenological outlet baseline", "1", "[0, 1]")
+    beta_flexo: float = provenance_field("H", "phenomenological flexoelectric coupling", "1", "[0, inf)")
 
 
 class SDFV137ValveNode:
@@ -54,7 +63,7 @@ class SDFV137ValveNode:
             raise ValueError("delta_0 must be positive")
         return (self.geometry.delta_0 - delta_eff) / self.geometry.delta_0
 
-    def effective_leakage(self, c: float, eta_0: float = 2.0 / 30.0) -> float:
+    def effective_leakage(self, c: float, eta_0: float = ETA_0) -> float:
         self._require_finite("c", c)
         self._require_finite("eta_0", eta_0)
         if eta_0 < 0.0:

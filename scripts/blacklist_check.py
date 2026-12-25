@@ -92,13 +92,28 @@ def _skipped(path: Path) -> bool:
     )
 
 
+def _nested_repos(root: Path) -> set[Path]:
+    """Nested checkouts under ``root``; they are not part of this project."""
+    resolved_root = root.resolve()
+    return {
+        candidate.resolve()
+        for candidate in root.iterdir()
+        if candidate.is_dir()
+        and candidate.resolve() != resolved_root
+        and (candidate / ".git").exists()
+    }
+
+
 def iter_sources(root: Path, *, include_docs: bool = True):
     suffixes = CODE_SUFFIXES + (DOC_SUFFIXES if include_docs else ())
+    nested = _nested_repos(root)
     for path in sorted(root.rglob("*")):
         if not path.is_file() or path.suffix not in suffixes:
             continue
         # Skip virtualenvs (like .venv, .venv_312) and system directories
         if _skipped(path):
+            continue
+        if any(repo in path.resolve().parents for repo in nested):
             continue
         yield path
 

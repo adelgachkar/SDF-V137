@@ -17,6 +17,7 @@ if str(PROJECT_ROOT) not in sys.path:
 import numpy as np
 import matplotlib.pyplot as plt
 
+from src.sdf_v137_constants import CAVITY_LENGTH, CHI_DEFAULT, C_LIGHT, G_NEWTON
 from src.sdf_v137_cycle_simulator import SDFV137CycleSimulator
 from src.sdf_v137_valve_node import PhenomenologicalParameters
 from src.sdf_v137_asymmetric_coupling import asymmetric_coupling, ValveParameters, THETA_D, DELTA_0
@@ -62,15 +63,15 @@ def run_spectral_curvature_analysis():
     freqs_v, psd_v = SDFV137SpectralAnalyzer.compute_psd(vort_arr, fs=1.0)
 
     # 2. Dynamic Curvature Feedback
-    chi = 0.03
+    chi = CHI_DEFAULT
     delta_eff = np.maximum(1e-6, DELTA_0 - chi * np.maximum(0.0, dps_arr))
     k_local = (DELTA_0 + chi * np.maximum(0.0, dps_arr)) / DELTA_0
     
     # 3. Spacetime Metric Interval g_00 & Proper Time Dilation
-    G_const = 6.67430e-11
-    c_const = 2.99792458e8
+    G_const = G_NEWTON
+    c_const = C_LIGHT
     M_eff = 1.9909e-30
-    r_hinge = 1e-15  # Femtometer scale cavity defect
+    r_hinge = CAVITY_LENGTH  # Femtometer scale cavity defect
     phi_grav = (2.0 * G_const * M_eff) / (c_const**2 * r_hinge)
     
     # Chiral vorticity contribution to local frame dragging / dilation

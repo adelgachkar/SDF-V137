@@ -11,6 +11,9 @@ import math
 from dataclasses import dataclass, field
 from typing import List, Tuple
 
+from src.sdf_v137_constants import DELTA_0, THETA_D, THRESHOLD_TURNS
+from src.sdf_v137_provenance import field as provenance_field
+
 
 @dataclass(frozen=True)
 class NCOParameters:
@@ -22,16 +25,26 @@ class NCOParameters:
     must be visible, nameable and changeable instead of being frozen inside a
     literal.
     """
-    delta_0: float = 2.0 * math.pi - 5.0 * math.acos(1.0 / 3.0)  # ~0.128388 rad
-    threshold_turns: float = 3.0  # full 2*pi turns accumulated before purge
-    trigger_phase: float = field(init=False)  # derived: 2*pi*threshold_turns
-    phi_bare_documented: float = 146.816864
+    delta_0: float = provenance_field(
+        "G", "5-tetrahedron closure deficit 2*pi - 5*theta", "rad", "(0, 2*pi)", default=DELTA_0
+    )
+    threshold_turns: float = provenance_field(
+        "H", "three full phase turns before purge", "turn", "(0, inf)", default=THRESHOLD_TURNS
+    )
+    trigger_phase: float = provenance_field(
+        "G", "derived 2*pi*threshold_turns (uses H threshold_turns)", "rad", "(0, inf)", init=False
+    )
+    phi_bare_documented: float = provenance_field(
+        "G", "documented approximation of 6*pi/delta_0", "rad", "(0, inf)", default=146.816864
+    )
     # Mathematical origin of 0.816864:
     # nu = trigger_phase / delta_0 = 6*pi / (2*pi - 5*acos(1/3)) ~= 146.8168641.
     # The fractional part (0.816864) represents the asymptotic theoretical probability
     # of a purge cycle requiring 147 steps (P(147)), while 1 - 0.816864 ~= 0.183136
     # represents the probability of requiring 146 steps (P(146)).
-    jitter_documented: float = 0.816864
+    jitter_documented: float = provenance_field(
+        "G", "fractional part of 6*pi/delta_0", "1", "[0, 1)", default=0.816864
+    )
 
     def __post_init__(self) -> None:
         if not self.threshold_turns > 0.0:

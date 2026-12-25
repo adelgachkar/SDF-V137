@@ -6,6 +6,7 @@ import math
 from dataclasses import dataclass
 from typing import List, Optional
 
+from src.sdf_v137_constants import ETA_0
 from src.sdf_v137_nco_cycle import SDFV137PhaseNCO
 from src.sdf_v137_valve_node import PhenomenologicalParameters, SDFV137ValveNode
 
@@ -60,7 +61,7 @@ class SDFV137CycleSimulator:
         nco: Optional[SDFV137PhaseNCO] = None,
         valve: Optional[SDFV137ValveNode] = None,
         drive_amplitude: float = 1.0,
-        eta_0: float = 2.0 / 30.0,
+        eta_0: float = ETA_0,
         pressure_bias: float = 0.0,
         chi_geometry: float = 0.0,
     ) -> None:

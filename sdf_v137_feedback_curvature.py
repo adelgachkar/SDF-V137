@@ -32,6 +32,7 @@ try:
 except ImportError:
     plt = None
 
+from src.sdf_v137_constants import CHI_DEFAULT
 from src.sdf_v137_valve_node import PhenomenologicalParameters, SDFV137ValveNode, Geometry
 from src.sdf_v137_cycle_simulator import SDFV137CycleSimulator
 
@@ -51,7 +52,7 @@ def get_default_parameters(beta_flexo: float = 1.0) -> PhenomenologicalParameter
 
 
 def simulate(freq: float = 1.0, closure: float = 0.25, alpha: float = 0.45,
-             gamma: float = 0.7, chi: float = 0.03, static_dp: float = 0.35,
+             gamma: float = 0.7, chi: float = CHI_DEFAULT, static_dp: float = 0.35,
              cycles: int = 8, samples_per_cycle: int = 600, beta_flexo: float = 1.0):
     """اجرای شبیه‌سازی دینامیکی و استخراج پروفایل فشار و شار."""
     geom = Geometry()

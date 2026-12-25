@@ -26,40 +26,44 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
+from src.sdf_v137_constants import (
+    ALPHA_INV_MODEL,
+    ALPHA_MODE,
+    CAVITY_LENGTH,
+    DELTA_0,
+    PHI_0,
+    THETA_D,
+    THRESHOLD_TURNS,
+    XI,
+)
+
 # --------------------------------------------------------------------------
 # 1. Exact geometric invariants of the 5-tetrahedral frustrated cavity
 # --------------------------------------------------------------------------
 
 def tetrahedral_dihedral_angle() -> float:
     """Dihedral angle of a regular tetrahedron, theta = arccos(1/3)."""
-    return math.acos(1.0 / 3.0)
+    return THETA_D
 
 
 def deficit_angle() -> float:
     """Fivefold closure deficit, delta_0 = 2*pi - 5*theta (rad)."""
-    return 2.0 * math.pi - 5.0 * tetrahedral_dihedral_angle()
+    return DELTA_0
 
 
 def strain_fraction() -> float:
     """Strain deficit fraction, xi = delta_0 / (2*pi)."""
-    return deficit_angle() / (2.0 * math.pi)
-
-
-#: Full phase turns accumulated before the 6*pi purge.  This is a *premise*
-#: of the theory, not a derived constant, and it mirrors
-#: ``NCOParameters.threshold_turns``; ``tests/test_sdf_v137_trapped_metric.py``
-#: asserts the two stay equal so the premise cannot drift between modules.
-THRESHOLD_TURNS: float = 3.0
+    return XI
 
 
 def bare_phase_capacity() -> float:
     """Bare phase capacity, Phi_0 = 2*pi*THRESHOLD_TURNS / delta_0 (rad)."""
-    return 2.0 * math.pi * THRESHOLD_TURNS / deficit_angle()
+    return PHI_0
 
 
 def structural_alpha_inverse() -> float:
     """Structural base inverse coupling, alpha_0 = (14/15) * Phi_0."""
-    return (14.0 / 15.0) * bare_phase_capacity()
+    return ALPHA_INV_MODEL
 
 
 def winding_parameter() -> float:
@@ -156,14 +160,10 @@ def schwinger_pressure(*, field_ratio: float = 1.0, efficiency: float = 1.0) -> 
     return efficiency * schwinger_energy_density() * field_ratio ** 2 / 3.0
 
 
-#: Hinge-scale cavity length used by the SDF-V137 trapped-mass figures (m).
-CAVITY_LENGTH = 1.0e-15
-
-
 def harmonic_flux_pressure(
     *,
     amplitude: float = 1.0,
-    mode: int = 137,
+    mode: int = ALPHA_MODE,
     cavity_length: float = CAVITY_LENGTH,
 ) -> float:
     """Internal harmonic flux strut pressure, in pascals.
@@ -303,11 +303,11 @@ def thermal_drift_bound(*, temperature: float = 300.0, quality_factor: float = 1
     """
     if temperature < 0.0 or quality_factor <= 0.0:
         raise ValueError("temperature must be >= 0 and Q > 0")
-    mode_energy = 137.0290732 * HBAR * (1.0 / round_trip_time())
+    mode_energy = ALPHA_INV_MODEL * HBAR * (1.0 / round_trip_time())
     return math.sqrt(K_BOLTZMANN * temperature / (quality_factor * mode_energy))
 
 
-def heisenberg_phase_uncertainty(*, mode: int = 137) -> float:
+def heisenberg_phase_uncertainty(*, mode: int = ALPHA_MODE) -> float:
     """Minimum phase uncertainty of the trapped mode, dphi = 1/(2 sqrt(N))."""
     if mode <= 0:
         raise ValueError("mode must be positive")

@@ -9,9 +9,10 @@ import math
 from dataclasses import dataclass, field
 from typing import Tuple, Dict, Any, Sequence
 
-# Fundamental Geometric Constants
-THETA_D: float = math.acos(1.0 / 3.0)  # ~1.230959 rad (tetrahedral dihedral angle)
-DELTA_0: float = 2.0 * math.pi - 5.0 * THETA_D  # ~0.128388 rad (deficit angle)
+# Fundamental Geometric Constants (single source: src.sdf_v137_constants)
+from src.sdf_v137_constants import DELTA_0, THETA_D
+from src.sdf_v137_provenance import field as provenance_field
+
 NYQUIST_CAPACITY: float = (6.0 * math.pi) / DELTA_0  # ~146.816864 phase capacity
 
 # Largest admissible coupling: one phase-capacity unit of transfer per step.
@@ -22,10 +23,16 @@ KAPPA_MAX: float = 1.0 / (6.0 * math.pi)
 
 @dataclass
 class ValveParameters:
-    g0: float = 1.0
-    kappa: float = KAPPA_MAX
-    saturation_limit: float = NYQUIST_CAPACITY
-    shear_coupling: float = 0.12
+    g0: float = provenance_field("P", "baseline conductance scale", "1", "(0, inf)", default=1.0)
+    kappa: float = provenance_field(
+        "G", "Nyquist phase-capacity bound 1/(6*pi)", "1", f"(0, {KAPPA_MAX:.9f}]", default=KAPPA_MAX
+    )
+    saturation_limit: float = provenance_field(
+        "G", "6*pi/delta_0 phase capacity", "1", "(0, inf)", default=NYQUIST_CAPACITY
+    )
+    shear_coupling: float = provenance_field(
+        "H", "phenomenological chiral shear coupling", "1", "unbounded", default=0.12
+    )
 
     def __post_init__(self) -> None:
         if self.saturation_limit <= 0.0:

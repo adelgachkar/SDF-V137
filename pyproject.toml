@@ -30,4 +30,5 @@ addopts = "-ra -q --import-mode=importlib"
 testpaths = [
     "tests"
 ]
+pythonpath = [".", "tests"]
 python_files = ["test_*.py"]
