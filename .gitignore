@@ -7,4 +7,4 @@ results/*.zip
 .ruff_cache/
 .pytest_cache/
 
-SDF-V137-review/
+SDF-V137-review/.git-local-snapshot/

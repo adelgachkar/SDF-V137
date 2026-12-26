@@ -1,0 +1,8 @@
+.venv*/
+__pycache__/
+*.py[cod]
+*.zip
+*.tar.gz
+results/*.zip
+.ruff_cache/
+.pytest_cache/

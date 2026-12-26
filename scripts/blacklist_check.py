@@ -36,7 +36,11 @@ ROOT_DEFAULT = Path(__file__).resolve().parents[1]
 
 # Directories that never contain project model code.
 SKIP_DIR_PREFIXES = (".venv", "venv", "env")
-SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".benchmarks", ".vscode", "build", "dist"}
+SKIP_DIRS = {
+    ".git", "__pycache__", ".pytest_cache", ".benchmarks", ".vscode", "build", "dist",
+    # Archived review snapshot kept verbatim for provenance; not live model code.
+    "SDF-V137-review",
+}
 
 #: File types that carry model claims.  Markdown is scanned because four of the
 #: fourteen rules (BL-01..BL-04) describe numbers that only ever lived in prose.

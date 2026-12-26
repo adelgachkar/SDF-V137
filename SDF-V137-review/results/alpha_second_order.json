@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-11",
+  "preregistration": "docs/predictions/PRED-001.md",
+  "preregistration_sha256": "74735e93c01bc0c8b6ca04bfc635e4e9ebe37be50e8ade6275c8427caa993be2",
+  "target_gap": 0.0069259,
+  "derived_gap": 0.006925895537733595,
+  "tolerance": 1e-06,
+  "inputs": {
+    "theta_d": 1.2309594173407747,
+    "delta_0": 0.12838822047571252,
+    "xi": 0.02043361992348174,
+    "phi_bare": 146.81686413049528,
+    "eta_0": 0.06666666666666667,
+    "rho": 0.8168641304952757,
+    "eps_star": 0.0757,
+    "chi": 0.03,
+    "alpha_inv_0": 137.02907318846226
+  },
+  "candidates": [
+    {
+      "id": "C1",
+      "mechanism": "two-port multiple scattering: second Born term of the series that produced (1 - eta_0)",
+      "formula": "phi_bare * eta_0**2",
+      "tags": [
+        "G",
+        "H"
+      ],
+      "delta": 0.6525193961355346,
+      "residual": 0.6455934961355345,
+      "abs_residual": 0.6455934961355345,
+      "passes": false
+    },
+    {
+      "id": "C2",
+      "mechanism": "elastic back-reaction: the strain lapse 1/sqrt(1 - xi**2) expands to 1 + xi**2/2",
+      "formula": "alpha_inv_0 * xi**2 / 2",
+      "tags": [
+        "G"
+      ],
+      "delta": 0.028607067892874434,
+      "residual": 0.021681167892874435,
+      "abs_residual": 0.021681167892874435,
+      "passes": false
+    },
+    {
+      "id": "C3",
+      "mechanism": "peristaltic flux amplitude eps**2/(1 - eps**2) times the pentagonal 1/5 (Items 14-15)",
+      "formula": "alpha_inv_0 * (eps**2 / (1 - eps**2)) / 5",
+      "tags": [
+        "G",
+        "T"
+      ],
+      "delta": 0.15795389996737427,
+      "residual": 0.15102799996737426,
+      "abs_residual": 0.15102799996737426,
+      "passes": false
+    },
+    {
+      "id": "C4",
+      "mechanism": "arc-versus-chord: phase per step is 2*sin(delta_0/2), so delta_0**2/24",
+      "formula": "alpha_inv_0 * delta_0**2 / 24",
+      "tags": [
+        "G"
+      ],
+      "delta": 0.09411348105925853,
+      "residual": 0.08718758105925853,
+      "abs_residual": 0.08718758105925853,
+      "passes": false
+    },
+    {
+      "id": "C5",
+      "mechanism": "Nyquist cell: the sampler closes in whole steps, so one cell squared 1/phi_bare**2",
+      "formula": "alpha_inv_0 / phi_bare**2",
+      "tags": [
+        "G",
+        "H"
+      ],
+      "delta": 0.006357126198416541,
+      "residual": -0.0005687738015834583,
+      "abs_residual": 0.0005687738015834583,
+      "passes": false
+    },
+    {
+      "id": "C6",
+      "mechanism": "Item 18 screening law at the attractor strain, evaluated once",
+      "formula": "alpha_inv_0 * chi * eps_star",
+      "tags": [
+        "G",
+        "T"
+      ],
+      "delta": 0.3111930252109978,
+      "residual": 0.3042671252109978,
+      "abs_residual": 0.3042671252109978,
+      "passes": false
+    }
+  ],
+  "near_miss_1_over_phi": {
+    "delta": 0.006357126198416541,
+    "residual": -0.0005687738015834583
+  },
+  "c4_exact_negative": -0.09409409142584874,
+  "verdict": "FAIL",
+  "verdict_reason": "no candidate reproduces the gap within 1e-6"
+}

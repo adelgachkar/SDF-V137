@@ -1,0 +1,19 @@
+Metadata-Version: 2.4
+Name: sdf-v137
+Version: 0.1.0
+Summary: SDF-V137 Lattice Valve Node & NCO Cycle Simulation Suite
+Author-email: Adel Gachkar <adelgachkar@gmail.com>
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+Requires-Dist: numpy<2.0.0,>=1.26.0
+Requires-Dist: scipy>=1.13.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"
+
+# SDF-V137 Project
+
+Lattice simulation framework, provenance tracking, and quantum vacuum tensor calculations.
+
+## Environment
+- Python: 3.12.6
+- Venv: .venv_312

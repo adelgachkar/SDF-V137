@@ -1,0 +1,94 @@
+{
+  "constants": {
+    "PHI": 1.618033988749895,
+    "ETA_PROJ": 0.6180339887498948,
+    "BASE_DISCRETE_GAP": 0.01134009,
+    "HISTORICAL_LAMBDA": 0.043516,
+    "TARGET_GAP": 0.006926084,
+    "PREREGISTERED_TOL": 1e-06,
+    "CODATA_ALPHA_INV": 137.035999084,
+    "ALPHA0_INV": 137.029073188
+  },
+  "checks": {
+    "max_phase_jump_rad": 0.001558315663012122,
+    "net_phase_drift_rad": 3.165102152570517
+  },
+  "lambda_scan": [
+    {
+      "lambda": 0.0,
+      "raw_gap": 0.0
+    },
+    {
+      "lambda": 0.043516,
+      "raw_gap": 0.01134008768731914
+    },
+    {
+      "lambda": 0.05,
+      "raw_gap": 0.012998606463194336
+    },
+    {
+      "lambda": 0.08,
+      "raw_gap": 0.02056821980248581
+    }
+  ],
+  "lambda_reproducing_base_gap": 0.043516015311983125,
+  "lambda_hitting_target_with_1_over_phi": 0.04299565003583858,
+  "projection_comparison": {
+    "none (raw 2D phase integral)": {
+      "factor": 1.0,
+      "gap": 0.01134008768731914,
+      "alpha_inv_implied": 137.04041327568734,
+      "relative_error_percent": 63.73014949456489,
+      "residual_vs_target": 0.00441400368731914,
+      "within_5_percent_tolerance": false,
+      "within_1e-6_preregistered_tolerance": false
+    },
+    "1/phi (cut-and-project)": {
+      "factor": 0.6180339887498948,
+      "gap": 0.0070085596261674175,
+      "alpha_inv_implied": 137.03608174762618,
+      "relative_error_percent": 1.19079737074251,
+      "residual_vs_target": 8.247562616741765e-05,
+      "within_5_percent_tolerance": true,
+      "within_1e-6_preregistered_tolerance": false
+    },
+    "1/phi^2": {
+      "factor": 0.38196601125010515,
+      "gap": 0.004331528061151721,
+      "alpha_inv_implied": 137.03340471606117,
+      "relative_error_percent": 37.46064787617763,
+      "residual_vs_target": -0.0025945559388482788,
+      "within_5_percent_tolerance": false,
+      "within_1e-6_preregistered_tolerance": false
+    },
+    "cos^2(theta) = 1/(1+phi^-2)": {
+      "factor": 0.723606797749979,
+      "gap": 0.008205764537624968,
+      "alpha_inv_implied": 137.03727895253763,
+      "relative_error_percent": 18.476249170887446,
+      "residual_vs_target": 0.001279680537624968,
+      "within_5_percent_tolerance": false,
+      "within_1e-6_preregistered_tolerance": false
+    },
+    "phi^(-1/2)": {
+      "factor": 0.7861513777574233,
+      "gap": 0.008915025559275933,
+      "alpha_inv_implied": 137.0379882135593,
+      "relative_error_percent": 28.716682605581063,
+      "residual_vs_target": 0.001988941559275933,
+      "within_5_percent_tolerance": false,
+      "within_1e-6_preregistered_tolerance": false
+    },
+    "1/2 (half-zone counting)": {
+      "factor": 0.5,
+      "gap": 0.00567004384365957,
+      "alpha_inv_implied": 137.03474323184366,
+      "relative_error_percent": 18.134925252717554,
+      "residual_vs_target": -0.0012560401563404301,
+      "within_5_percent_tolerance": false,
+      "within_1e-6_preregistered_tolerance": false
+    }
+  },
+  "best_fixed_factor": "1/phi (cut-and-project)",
+  "two_parameter_fitted_gap": 0.006926084985549908
+}
