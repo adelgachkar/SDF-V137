@@ -12,7 +12,6 @@ silently after the pre-registration hash was recorded.  They assert three things
 
 from __future__ import annotations
 
-import hashlib
 import json
 import sys
 import unittest
@@ -57,7 +56,7 @@ class TestPreregistration(unittest.TestCase):
         recorded = json.loads(RESULTS_JSON.read_text(encoding="utf-8"))[
             "preregistration_sha256"
         ]
-        actual = hashlib.sha256(pred.PREREG.read_bytes()).hexdigest()
+        actual = pred.prereg_sha256()  # normalized CRLF/LF for clean clones
         # A mismatch means PRED-001.md changed after the evaluation: rerun
         # ``python scripts/verify_alpha_second_order.py --write`` and justify it.
         self.assertEqual(actual, recorded)

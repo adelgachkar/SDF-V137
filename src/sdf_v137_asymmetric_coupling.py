@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from typing import Tuple, Dict, Any, Sequence
 
 # Fundamental Geometric Constants (single source: src.sdf_v137_constants)
-from src.sdf_v137_constants import DELTA_0, THETA_D
+from src.sdf_v137_constants import DELTA_0, THETA_D, VORTEX_SCALE
 from src.sdf_v137_provenance import field as provenance_field
 
 NYQUIST_CAPACITY: float = (6.0 * math.pi) / DELTA_0  # ~146.816864 phase capacity
@@ -32,6 +32,10 @@ class ValveParameters:
     )
     shear_coupling: float = provenance_field(
         "H", "phenomenological chiral shear coupling", "1", "unbounded", default=0.12
+    )
+    vortex_scale: float = provenance_field(
+        "H", "single chiral scale; axial/velocity/drive shape ratios 8/5, 2/5, 1",
+        "1", "[0, inf)", default=VORTEX_SCALE,
     )
 
     def __post_init__(self) -> None:
@@ -93,7 +97,8 @@ def asymmetric_coupling(
     # applied pressure (no flow without drive) while its magnitude differs
     # between the two directions (rectification).
     g_seen = g_forward if p_val >= 0.0 else g_reverse
-    chiral_bias = 0.05 * math.sin(alpha)  # dimensionless bisector conductance bias
+    # All chiral weights derive from the single vortex_scale (R3).
+    chiral_bias = params.vortex_scale * math.sin(alpha)  # dimensionless bisector bias
     delta_p = (g_seen + chiral_bias) * p_val
 
     # Chiral vorticity generation from shear & non-reciprocal geometry
@@ -103,9 +108,10 @@ def asymmetric_coupling(
     else:
         s_z, s_y = 0.0, 0.0
 
-    vort_x = 0.08 * drive * math.sin(alpha)
-    vort_y = params.shear_coupling * s_y + 0.02 * v_y
-    vort_z = params.shear_coupling * s_z + 0.05 * drive * math.cos(alpha)
+    scale = params.vortex_scale
+    vort_x = (8.0 / 5.0) * scale * drive * math.sin(alpha)
+    vort_y = params.shear_coupling * s_y + (2.0 / 5.0) * scale * v_y
+    vort_z = params.shear_coupling * s_z + scale * drive * math.cos(alpha)
     chiral_vorticity = (vort_x, vort_y, vort_z)
 
     # Rectification: |flux for +|p|| over |flux for -|p|| at equal driving magnitude.

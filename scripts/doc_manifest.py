@@ -93,7 +93,9 @@ def relative(root: Path, path: Path) -> str:
 
 
 def measure(path: Path) -> DocState:
-    data = path.read_bytes()
+    # Normalize line endings so a fresh clone on Windows (core.autocrlf=true)
+    # and an LF checkout on Linux hash the same document identically (R8).
+    data = path.read_bytes().replace(b"\r\n", b"\n")
     text = data.decode("utf-8-sig", errors="replace")
     return DocState(
         path=path.name,

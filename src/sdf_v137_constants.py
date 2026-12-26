@@ -24,14 +24,22 @@ XI: Final[float] = DELTA_0 / (2.0 * math.pi)
 # Structural hypotheses / shared model controls
 THRESHOLD_TURNS: Final[float] = 3.0  # full 2*pi turns accumulated before purge (H)
 ETA_0: Final[float] = 2.0 / 30.0  # equi-partition hypothesis (H)
-ALPHA_MODE: Final[int] = 137  # documented harmonic mode order (H)
+VORTEX_SCALE: Final[float] = 0.05  # single phenomenological chiral scale (H)
 
 # Derived phase-capacity scale and structural inverse coupling (G + H)
 PHI_0: Final[float] = 2.0 * math.pi * THRESHOLD_TURNS / DELTA_0
 ALPHA_INV_MODEL: Final[float] = (14.0 / 15.0) * PHI_0
+# R5: the documented mode order is *set from* the same scale, not an
+# independent prediction; the loop is made explicit instead of hidden.
+ALPHA_MODE: Final[int] = round(ALPHA_INV_MODEL)
+ALPHA_INV_PREDICTION_STATUS: Final[str] = "structural_identity_not_independent_prediction"
 
 # Phenomenological defaults
-CHI_DEFAULT: Final[float] = 0.03  # calibrated on pre-correction flux scale (T)
+# R4: chi was tuned to the pre-correction flux scale; after the 2026-12-08 sign
+# fix it is uncalibrated.  The neutral placeholder is 0 (no feedback) with the
+# admissible interval retained explicitly until a calibration is justified.
+CHI_DEFAULT: Final[float] = 0.0
+CHI_INTERVAL: Final[tuple[float, float]] = (0.0, 0.2)
 
 # Physical / geometric scales
 CAVITY_LENGTH: Final[float] = 1.0e-15  # m, hinge-scale cavity (P)
@@ -45,4 +53,5 @@ DERIVED_FROM: Final[dict[str, tuple[str, ...]]] = {
     "XI": ("DELTA_0",),
     "PHI_0": ("THRESHOLD_TURNS", "DELTA_0"),
     "ALPHA_INV_MODEL": ("THETA_D", "DELTA_0", "THRESHOLD_TURNS"),
+    "ALPHA_MODE": ("ALPHA_INV_MODEL",),
 }

@@ -12,11 +12,27 @@ Lattice simulation framework, provenance tracking, and quantum vacuum tensor cal
 Every claim in `docs/` is only citable when these four commands are green:
 
 ```
-python -m pytest -q -p no:zarr              # 83 tests
+python -m pytest -q -p no:zarr              # 1534 tests collected
 python scripts/blacklist_check.py           # 14 rules, code + Markdown
-python scripts/doc_manifest.py              # 21 documents, shrink guard
+python scripts/doc_manifest.py              # 26 documented files (incl. Negative_Results), shrink guard
 python scripts/parameter_inventory.py --strict
 ```
+
+## Reproducing from scratch (R8)
+
+A fresh clone plus a hash-locked environment is reproduced by one command:
+
+```
+bash scripts/reproduce.sh            # full: fresh clone, locked venv, gates, all tests
+bash scripts/reproduce.sh --quick    # fast smoke: focused R8 test subset
+```
+
+The lock file is `requirements.lock.txt` (17 pinned packages, 478 SHA-256 hashes,
+CPython 3.12); install it directly with
+`python -m pip install --require-hashes -r requirements.lock.txt`. The script
+writes `results/reproduction_r8.json` and exits non-zero if any gate, artifact
+comparison, or test fails. A quick-mode run on 2026-12-26 passed all five gates,
+reproduced all deterministic artifacts, and passed 70 tests.
 
 ## Predictions
 

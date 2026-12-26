@@ -73,7 +73,7 @@ class TestMachineReadableProvenance(unittest.TestCase):
 
     def test_constants_provenance_is_complete(self) -> None:
         for name in (
-            "THETA_D", "DELTA_0", "XI", "THRESHOLD_TURNS", "ETA_0",
+            "THETA_D", "DELTA_0", "XI", "THRESHOLD_TURNS", "ETA_0", "VORTEX_SCALE",
             "ALPHA_MODE", "PHI_0", "ALPHA_INV_MODEL", "CHI_DEFAULT",
             "CAVITY_LENGTH", "G_NEWTON", "C_LIGHT",
         ):
@@ -95,6 +95,16 @@ class TestMachineReadableProvenance(unittest.TestCase):
         # threshold_turns is explicitly a structural hypothesis, not geometry.
         self.assertIn("THRESHOLD_TURNS", closure)
         self.assertEqual(CONSTANT_PROVENANCE["THRESHOLD_TURNS"]["tag"], "H")
+
+    def test_alpha_loop_and_chi_status_are_explicit(self) -> None:
+        # R5: mode order comes from the same alpha model, not independently.
+        self.assertEqual(C.ALPHA_MODE, round(C.ALPHA_INV_MODEL))
+        self.assertEqual(C.ALPHA_MODE, 137)
+        self.assertIn("ALPHA_INV_MODEL", C.DERIVED_FROM["ALPHA_MODE"])
+        self.assertEqual(C.ALPHA_INV_PREDICTION_STATUS, "structural_identity_not_independent_prediction")
+        # R4: chi is left at the neutral uncalibrated placeholder with an interval.
+        self.assertEqual(C.CHI_DEFAULT, 0.0)
+        self.assertEqual(C.CHI_INTERVAL, (0.0, 0.2))
 
 
 if __name__ == "__main__":

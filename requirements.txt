@@ -1,4 +1,6 @@
 # Runtime dependencies of the SDF-V137 package (mirror of pyproject.toml [project].dependencies).
+# For the exact, hash-locked environment used by R8 run requirements.lock.txt:
+#   python -m pip install --require-hashes -r requirements.lock.txt
 numpy>=1.26.4,<2.0.0
 scipy>=1.13.0
 

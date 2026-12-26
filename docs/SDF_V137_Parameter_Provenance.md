@@ -17,7 +17,7 @@ is closed.
 | Symbol | Code identifier | Dimension | Origin / status | Tag | Valid range |
 | :--- | :--- | :--- | :--- | :---: | :--- |
 | $\eta_0$ | `eta_0` | 1 | Combinatorial / energy-equipartition hypothesis: $\eta_0 = \frac{2}{30} = \frac{1}{15} \approx 0.066667$. Microscopic derivation pending. | **H** | $[0, 1]$ |
-| $\chi$ | `chi` | 1 | Phenomenological curvature-pressure feedback coupling. Calibrated against the *pre-correction* flux scale; invalid after the 2026-12-08 sign fix (see `SDF_V137_Spectral_Curvature_Coupling.md` §4). | **T** | $[0.0, 0.2]$ |
+| $\chi$ | `chi` | 1 | Phenomenological curvature-pressure feedback coupling. Uncalibrated after the 2026-12-08 sign fix; code uses neutral placeholder `0.0` with interval `(0.0, 0.2)` until recalibrated (see `Negative_Results.md` NR-3). | **H** | $[0.0, 0.2]$ |
 | $\xi$ | `xi` | 1 | Topological deficit ratio: $\xi = \delta_0 / 2\pi \approx 0.0204336$. Derived from geometry. | **G** | $[0, 0.1]$ |
 | $\theta_d$ | `THETA_D` | rad | Tetrahedral dihedral angle $\arccos(1/3)$. Canonical definition in `src/sdf_v137_constants.py`. | **G** | $(0, \pi)$ |
 | $\delta_0$ | `DELTA_0` | rad | Fivefold closure deficit $2\pi - 5\theta_d$. Canonical definition in `src/sdf_v137_constants.py`. | **G** | $(0, 2\pi)$ |
@@ -25,11 +25,12 @@ is closed.
 | $\Phi_0$ | `PHI_0` | rad | $2\pi N_{\rm turns}/\delta_0$; derived from `G` and `H` constants. | **G** + **H** | $(0, \infty)$ |
 | $\alpha_0^{-1}$ | `ALPHA_INV_MODEL` | 1 | $(14/15)\Phi_0 \approx 137.0290732$. Depends on geometry and the 3-turn hypothesis only; no `T`/`FIT` input. | **G** + **H** | $(0, \infty)$ |
 
-## Machine-readable registry (2026-12-26, R1/R2)
+## Machine-readable registry (2026-12-26, R1–R5)
 
 - `src/sdf_v137_constants.py` is now the single source of truth for the duplicated
   constants `THETA_D`, `DELTA_0`, `XI`, `THRESHOLD_TURNS`, `ETA_0`, `ALPHA_MODE`,
-  `PHI_0`, `ALPHA_INV_MODEL`, `CHI_DEFAULT`, `CAVITY_LENGTH`, `G_NEWTON` and `C_LIGHT`.
+  `PHI_0`, `ALPHA_INV_MODEL`, `ALPHA_MODE`, `VORTEX_SCALE`, `CHI_DEFAULT`
+  (`CHI_INTERVAL = (0.0, 0.2)`), `CAVITY_LENGTH`, `G_NEWTON` and `C_LIGHT`.
   Model modules import these instead of retyping literals.
 - `src/sdf_v137_provenance.py` stores a tag, origin, unit and valid range for each
   canonical constant and exposes `field(...)` so every field of `Geometry`,
@@ -37,6 +38,9 @@ is closed.
   `metadata["provenance"]`.
 - `tests/test_sdf_v137_constants_provenance.py` checks that the full dependency
   closure of `ALPHA_INV_MODEL` uses only `G`/`P`/`H` tags (never `T` or `FIT`).
+- R3 (2026-12-26): the four chiral weights and bisector bias derive from the single
+  `VORTEX_SCALE = 0.05` field (`ValveParameters.vortex_scale`), with shape ratios
+  8/5, 2/5, 1, 1. R5: `ALPHA_MODE = round(ALPHA_INV_MODEL)` makes the alpha/mode loop explicit.
 - Still open: inline function defaults and plotting literals in the remaining
   inventory targets are not yet machine-tagged.
 

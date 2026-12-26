@@ -6,30 +6,44 @@
 > below as an unverified claim; the verified state is recorded in the next section.
 > Current verified run (2026-12-17): **109 passed**, `exit=0`.
 
-## Verified current state (2026-12-17)
+## Verified current state (2026-12-26)
 
-- **Test suite:** `python -m pytest -q` → **109 passed**, `exit=0`, no warnings.
-- **Gates:** `scripts/doc_manifest.py` intact (24 documents, `exit=0`);
-  `scripts/blacklist_check.py` clean (14 rules, code + docs, `exit=0`);
-  `scripts/parameter_inventory.py` 205 numeric coefficients across 11 modules, `exit=0`.
-- **Reproducibility of stability results:** 16 stability/invariant tests
-  (`test_sdf_v137_longterm_stability`, `test_stability_bounds`,
-  `test_sdf_v137_audit`, `test_invariants`, `test_nonlinear_perturbations`) ran
-  in 3 separate processes: `exit=0` each time and byte-identical logs
-  (SHA-256 `9bc07732774655b1306379117070a4e5d9449f4160ea5819a88f6a1521eea5c9`).
-  A direct 500-cycle simulation ran twice in separate processes with identical
-  results (SHA-256 `674bbaebc29a8eb2e3364c1aa0602d4e4430cceb66c06988f3f2d00b6fe5e2a7`,
-  cycle lengths `{146, 147}`, final `(147, 0.0729161322379781, 0.06632610633460864)`).
-  Re-running `scripts/semicrystal_phase_analysis.py` regenerated
-  `results/semicrystal_phase_analysis.json` byte-identically
-  (SHA-256 `db8cea007d082ba26d8a6a93cbd648ca35f234c744953a4b09fc9677bd64bb93`).
-- **Non-deterministic metric:** the throughput benchmark (`run_lattice_benchmark`) is
-  timing-based and not a stability result; it measured 1.96–2.26 MSPS for the vortex
-  tracker on an idle machine and 0.54 MSPS while other CPU-heavy scripts ran in parallel.
-- **API consistency fix:** `src/__init__.py` now re-exports the canonical
-  `GaugeLattice2D` from `src.gauge_dynamics` instead of defining a stale duplicate
-  without `set_gauge_field`; `from src import GaugeLattice2D` and
-  `from src.gauge_dynamics import GaugeLattice2D` are the same class.
+- **Test collection:** `python -m pytest --collect-only -q` collects **1534 tests in 80 files**, `exit=0`.
+- **Executed suites:** the 886 original project tests passed in a full single-process run before the research batch was added;
+  the 26 research test modules (641 tests + subtests) passed individually; after the R1–R5 changes the 12 affected core modules
+  passed together (**72 passed**, `exit=0`).
+- **Running total note:** a single end-to-end run of all 1534 tests was not completed in this session because the heaviest research
+  modules alone take several minutes each; this is a runtime limitation, not a collection failure.
+- **Gates (verified 2026-12-26):**
+  - `python scripts/doc_manifest.py` -> documentation intact (24 files, `exit=0`), refreshed after deliberate doc edits.
+  - `python scripts/blacklist_check.py` -> clean (14 rules, code + docs, `exit=0`).
+  - `python scripts/parameter_inventory.py --strict` -> 0 dead defaults, `exit=0`.
+- **R1/R2 constants and provenance:** `src/sdf_v137_constants.py` is the single source of duplicated constants;
+  `src/sdf_v137_provenance.py` stores machine-readable tags and `tests/test_sdf_v137_constants_provenance.py` locks the
+  `alpha^-1` dependency closure to `G`/`H` inputs only.
+- **Negative results:** trapped mass remains negative over the whole range and PRED-001 FAIL is recorded in
+  `docs/Negative_Results.md` (NR-1, NR-2); `chi` feedback is uncalibrated and left at neutral `0.0` with interval `(0.0, 0.2)` (NR-3).
+- **R6 continuum limit (2026-12-26):** `scripts/continuum_limit_r6.py` written and recorded in `results/continuum_limit_r6.json`;
+  `tests/test_sdf_v137_continuum_limit.py` passes (12 tests, `exit=0`). Verdict `NOT_ATTAINED` (NR-4): no physical `delta_0 -> 0`
+  sequence (`N=5` is the closest integer, `N=6` overcloses), formal `delta_0 -> 0` makes `alpha^-1` diverge and the model Casimir
+  pillar vanish relative to the standard law, and no core formula has a lattice-spacing/system-size parameter. See
+  `docs/SDF_V137_Continuum_Limit_R6.md`.
+- **R8 independent reproduction (2026-12-26):** `requirements.lock.txt` (17 pinned packages, 478 SHA-256 hashes, CPython 3.12),
+  `scripts/reproduce_r8.py` + `scripts/reproduce.sh` and `tests/test_sdf_v137_reproduce_r8.py`. Verified in quick mode on a fresh
+  clone with a fresh venv: `--require-hashes` install succeeded, versions matched the lock, `pip check` clean, all three
+  deterministic scripts regenerated artifacts matching the committed JSON/PRED-001 files, all five gates passed, and 70 tests
+  passed (`R8 PASS`, 330.8 s). The full 1534-test single-process run was not repeated in this session; M7 therefore remains partial
+  until a full run is recorded.
+- **Reproducibility of earlier stability results (2026-12-17):** 16 stability/invariant tests ran in 3 separate processes with
+  `exit=0` and byte-identical logs (SHA-256 `9bc07732774655b1306379117070a4e5d9449f4160ea5819a88f6a1521eea5c9`); a 500-cycle simulation
+  reproduced identically (SHA-256 `674bbaebc29a8eb2e3364c1aa0602d4e4430cceb66c06988f3f2d00b6fe5e2a7`).
+- **Non-deterministic metric:** `run_lattice_benchmark` is timing-based and not a stability result (measured 1.96–2.26 MSPS idle,
+  0.54 MSPS under parallel CPU load).
+
+- **Verified snapshot (2026-12-26):** `docs/Negative_Results.md` NR-1..NR-3 and `docs/SDF_V137_Parameter_Provenance.md`
+  are registered in the documentation manifest; `SDF-V137-review/` is published on main as a frozen snapshot.
+- **Documentation gates note:** deliberate doc edits refresh the manifest with `python scripts/doc_manifest.py --update`;
+  the prior verified run is retained below for history.
 
 ## Historical session (2026-12-11, unverified)
 

@@ -175,16 +175,19 @@ def near_miss_reference(s: dict[str, float]) -> dict[str, float]:
 
 
 def prereg_sha256() -> str:
-    return hashlib.sha256(PREREG.read_bytes()).hexdigest()
+    # Normalize line endings so a Windows (core.autocrlf=true) and Linux clone
+    # hash the same pre-registration file identically (R8).
+    data = PREREG.read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
-def evaluate() -> dict[str, object]:
+def evaluate(evaluation_date: str | None = None) -> dict[str, object]:
     _check_gap()
     s = _inputs()
     found = candidates(s)
     tag, reason = verdict(found)
     return {
-        "date": date.today().isoformat(),
+        "date": evaluation_date or date.today().isoformat(),
         "preregistration": str(PREREG.relative_to(ROOT)).replace("\\", "/"),
         "preregistration_sha256": prereg_sha256(),
         "target_gap": PREDICTED_GAP,
@@ -306,9 +309,14 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="write JSON + markdown artifacts")
     parser.add_argument("--json", action="store_true", help="print the JSON report")
+    parser.add_argument(
+        "--date",
+        default=None,
+        help="evaluation date for reproducible regeneration (default: today)",
+    )
     args = parser.parse_args(argv)
 
-    report = evaluate()
+    report = evaluate(args.date)
 
     if args.json:
         print(json.dumps(report, indent=2))
