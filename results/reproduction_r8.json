@@ -1,9 +1,9 @@
 {
   "step": "R8",
   "date": "2026-12-26",
-  "mode": "quick",
+  "mode": "full",
   "status": "PASS",
-  "commit": "05073798a23606535b4d1a47419af6b91e91f8fc",
+  "commit": "5c8fcc53ce855198e420de19513c3b78d8737051",
   "source_dirty": false,
   "lock_sha256": "4b997951b5bdb244543c070bf5ae95e6f5ece6545ba999fdb319fb0cf596205d",
   "lock_packages": 17,
@@ -104,10 +104,10 @@
     }
   },
   "tests": {
-    "command": "python -m pytest -p no:zarr tests/test_sdf_v137_constants_provenance.py tests/test_sdf_v137_continuum_limit.py tests/test_sdf_v137_blacklist.py tests/test_sdf_v137_doc_manifest.py tests/test_sdf_v137_alpha_second_order.py tests/test_sdf_v137_trapped_metric.py tests/test_sdf_v137_reproduce_r8.py",
+    "command": "python -m pytest -p no:zarr",
     "exit": 0,
     "counts": {
-      "passed": 70
+      "passed": 1564
     }
   }
 }

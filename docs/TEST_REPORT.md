@@ -8,12 +8,9 @@
 
 ## Verified current state (2026-12-26)
 
-- **Test collection:** `python -m pytest --collect-only -q` collects **1534 tests in 80 files**, `exit=0`.
-- **Executed suites:** the 886 original project tests passed in a full single-process run before the research batch was added;
-  the 26 research test modules (641 tests + subtests) passed individually; after the R1–R5 changes the 12 affected core modules
-  passed together (**72 passed**, `exit=0`).
-- **Running total note:** a single end-to-end run of all 1534 tests was not completed in this session because the heaviest research
-  modules alone take several minutes each; this is a runtime limitation, not a collection failure.
+- **Test collection:** `python -m pytest --collect-only -q` collects **1570 tests in 85 files** (2026-12-26, after the gravity audit test), `exit=0`; at commit `5c8fcc5` the count was 1564 tests.
+- **Executed suites:** the full single-process suite passed in the R8 full run on a fresh clone at commit `5c8fcc5`: **1564 passed**, `exit=0`, 1514.2 s. The six gravity-placeholder tests added afterwards passed separately (`40 passed` with the doc/blacklist/R8 guard tests).
+- **Running total note:** the earlier single-process runtime limitation is resolved; the full run is now recorded in `results/reproduction_r8.json` (mode `full`).
 - **Gates (verified 2026-12-26):**
   - `python scripts/doc_manifest.py` -> documentation intact (24 files, `exit=0`), refreshed after deliberate doc edits.
   - `python scripts/blacklist_check.py` -> clean (14 rules, code + docs, `exit=0`).
@@ -29,17 +26,22 @@
   pillar vanish relative to the standard law, and no core formula has a lattice-spacing/system-size parameter. See
   `docs/SDF_V137_Continuum_Limit_R6.md`.
 - **R8 independent reproduction (2026-12-26):** `requirements.lock.txt` (17 pinned packages, 478 SHA-256 hashes, CPython 3.12),
-  `scripts/reproduce_r8.py` + `scripts/reproduce.sh` and `tests/test_sdf_v137_reproduce_r8.py`. Verified in quick mode on a fresh
-  clone with a fresh venv: `--require-hashes` install succeeded, versions matched the lock, `pip check` clean, all three
-  deterministic scripts regenerated artifacts matching the committed JSON/PRED-001 files, all five gates passed, and 70 tests
-  passed (`R8 PASS`, 330.8 s). The full 1534-test single-process run was not repeated in this session; M7 therefore remains partial
-  until a full run is recorded.
+  `scripts/reproduce_r8.py` + `scripts/reproduce.sh` and `tests/test_sdf_v137_reproduce_r8.py`. The **full** run on a fresh clone
+  of commit `5c8fcc5` with a fresh venv succeeded: `--require-hashes` install succeeded, versions matched the lock, `pip check`
+  clean, all three deterministic scripts regenerated artifacts matching the committed JSON/PRED-001 files, all five gates
+  passed, and **1564 tests passed** in one process (`R8 PASS`, mode=full, 1514.2 s, `exit=0`). M7 is complete. The earlier
+  quick-mode run (70 tests, 330.8 s) remains as history.
 - **R8 recorded artifact (2026-12-26):** [results/reproduction_r8.json](../results/reproduction_r8.json) — the machine-readable
-  report written by `python scripts/reproduce_r8.py --quick` (rerun without `--quick` for the full 1534-test suite). It records
-  the cloned commit `05073798a236`, `source_dirty=false`, lock SHA-256 `4b997951…596205d` (17 packages), every installed
-  version vs. lock, `pip check`, the three deterministic script runs, the four regenerated artifacts (all matching), the five
-  gates (all `exit=0`), and the 70-test quick subset (`exit=0`, `R8 PASS`, 310.5 s). The artifact is guarded by
+  report written by `python scripts/reproduce_r8.py` (mode `full`). It records the cloned commit
+  `5c8fcc53ce855198e420de19513c3b78d8737051`, `source_dirty=false`, lock SHA-256 `4b997951…596205d` (17 packages), every
+  installed version vs. lock, `pip check`, the three deterministic script runs, the four regenerated artifacts (all matching),
+  the five gates (all `exit=0`), and `tests.exit=0` with **1564 passed**. The artifact is guarded by
   `tests/test_sdf_v137_reproduce_r8.py::TestRecordedR8Artifact`.
+- **R8 full-run details (2026-12-26):** fresh clone commit `5c8fcc53ce85`, Python `3.12.6`, lock 17 packages / 478 hashes;
+  install and `pip check` exited 0; artifacts `results/alpha_second_order.json`, `docs/predictions/PRED-001-results.md`,
+  `results/continuum_limit_r6.json`, and `results/semicrystal_phase_analysis.json` all matched their committed fingerprints;
+  gates `doc_manifest`, `blacklist_check`, `parameter_inventory --strict`, `verify_audit_math`, and
+  `verify_trihedral_edge_coupling` all exited 0; full pytest exited 0 with 1564 passed and 0 failed/skipped/errors.
 - **Gravity placeholder audit (2026-12-26):** `scripts/gravity_placeholder_audit.py` and
   `tests/test_sdf_v137_gravity_placeholder.py` recorded `results/gravity_placeholder_audit.json` with verdict
   `PLACEHOLDER_ONLY` (NR-5): only an externally supplied background field (the existing affine gravity helper) is
