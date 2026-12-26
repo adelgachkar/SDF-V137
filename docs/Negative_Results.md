@@ -73,6 +73,29 @@ number in a living document is not.
   continuum limit in the current model, not a proof that a future reformulation
   cannot have one.
 
+## NR-5 — No internal gravity mechanism; only an external placeholder
+
+**Source:** `scripts/gravity_placeholder_audit.py`, `results/gravity_placeholder_audit.json`,
+`docs/SDF_V137_Gravity_Placeholder_Audit.md`, `tests/test_sdf_v137_gravity_placeholder.py`.
+
+- Verdict: `PLACEHOLDER_ONLY`. The model can host a declared **external** background
+  field (the existing `affine_gravity_wrench(g0, T)` helper), but it has no
+  self-consistent or emergent gravity mechanism.
+- The trapped-metric lapse `sqrt(-g00) = sqrt(1 - xi*(1-closure))` is a geometric
+  clock factor: it takes no mass/energy argument, does not import `G_NEWTON`, and
+  has no `1/r` field or Poisson/Einstein equation. Values: `0.989730458` at
+  `closure=0`, `1.0` at `closure=1`.
+- The spectral `g_00` proxy uses a hard-coded positive mass `1.9909e-30 kg`, while
+  the repository's own 100-cycle simulation gives a final trapped mass of
+  `-1.8775e-31 kg` (all values negative). The hard-coded magnitude is `10.60x` the
+  simulated value and has the opposite sign; `g_00` has no backreaction on dynamics.
+- Blockers: NR-1 (negative trapped mass), NR-3 (uncalibrated `chi=0.0`), NR-4
+  (no continuum limit), `G_NEWTON` is an imported premise (P) not derived from
+  `delta_0`, and no field equation or stress-energy source exists in the core.
+- Consequence: a gravity placeholder must be labelled as an external background
+  or H hypothesis and must not be cited as an M4/M6 result or an emergent-gravity
+  prediction.
+
 ---
 
 ## What is *not* a negative result

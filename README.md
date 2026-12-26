@@ -34,6 +34,13 @@ writes `results/reproduction_r8.json` and exits non-zero if any gate, artifact
 comparison, or test fails. A quick-mode run on 2026-12-26 passed all five gates,
 reproduced all deterministic artifacts, and passed 70 tests.
 
+## Gravity placeholder audit
+
+`python scripts/gravity_placeholder_audit.py --write` records
+`results/gravity_placeholder_audit.json` with verdict `PLACEHOLDER_ONLY`: an
+approximate gravity placeholder is only possible as an explicitly supplied
+external background field, not as an internal or emergent mechanism (NR-5).
+
 ## Predictions
 
 `docs/predictions/` holds pre-registered numbers: the mechanism and the pass

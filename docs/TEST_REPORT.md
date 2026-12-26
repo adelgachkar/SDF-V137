@@ -40,6 +40,13 @@
   version vs. lock, `pip check`, the three deterministic script runs, the four regenerated artifacts (all matching), the five
   gates (all `exit=0`), and the 70-test quick subset (`exit=0`, `R8 PASS`, 310.5 s). The artifact is guarded by
   `tests/test_sdf_v137_reproduce_r8.py::TestRecordedR8Artifact`.
+- **Gravity placeholder audit (2026-12-26):** `scripts/gravity_placeholder_audit.py` and
+  `tests/test_sdf_v137_gravity_placeholder.py` recorded `results/gravity_placeholder_audit.json` with verdict
+  `PLACEHOLDER_ONLY` (NR-5): only an externally supplied background field (the existing affine gravity helper) is
+  possible; no internal/emergent gravity mechanism is supported. The trapped-metric lapse has no mass argument or
+  `G_NEWTON`; the spectral `g_00` proxy uses a hard-coded positive mass `1.9909e-30 kg` while the 100-cycle
+  simulation ends at `-1.8775e-31 kg` (ratio `10.60`, opposite sign) and has no backreaction. See
+  `docs/SDF_V137_Gravity_Placeholder_Audit.md`.
 - **Reproducibility of earlier stability results (2026-12-17):** 16 stability/invariant tests ran in 3 separate processes with
   `exit=0` and byte-identical logs (SHA-256 `9bc07732774655b1306379117070a4e5d9449f4160ea5819a88f6a1521eea5c9`); a 500-cycle simulation
   reproduced identically (SHA-256 `674bbaebc29a8eb2e3364c1aa0602d4e4430cceb66c06988f3f2d00b6fe5e2a7`).

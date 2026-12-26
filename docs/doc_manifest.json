@@ -1,18 +1,18 @@
 {
   "documents": {
     "README.md": {
-      "bytes": 2020,
-      "lines": 53,
-      "min_bytes": 2020,
-      "min_lines": 53,
-      "sha256": "7c8776036f74951cb315022d2c1a75141859a5bfcc5c1b2b9243ef3be2cc37c2"
+      "bytes": 2341,
+      "lines": 60,
+      "min_bytes": 2341,
+      "min_lines": 60,
+      "sha256": "5b65e9dc33c56eacdfbee6bd603a113bfa6bc7f16a7e2defecb18a64fb1e0cc8"
     },
     "docs/Negative_Results.md": {
-      "bytes": 4207,
-      "lines": 82,
-      "min_bytes": 4207,
-      "min_lines": 82,
-      "sha256": "8449847a1db3d54ebb1f091f37d6cdc741e3ea023ceff962baba2c4c5d049526"
+      "bytes": 5692,
+      "lines": 105,
+      "min_bytes": 5692,
+      "min_lines": 105,
+      "sha256": "b0b162a9a9ae06f420f6b42ded0cb88b65d19cce0c7102e47667899f09303cbe"
     },
     "docs/SDF_V137_Audit_Baseline.md": {
       "bytes": 3674,
@@ -63,6 +63,13 @@
       "min_lines": 130,
       "sha256": "b22c931e3d7497f56935ea645bdee05289819518126997baf549a6360706ee3f"
     },
+    "docs/SDF_V137_Gravity_Placeholder_Audit.md": {
+      "bytes": 7316,
+      "lines": 92,
+      "min_bytes": 7316,
+      "min_lines": 92,
+      "sha256": "369a6563626394a5d3c60dbc0a022c0de2cc5273600d4928dd7b7f6e952c2c61"
+    },
     "docs/SDF_V137_Hierarchical_Assembly_and_Quasicrystal_Topology.md": {
       "bytes": 5451,
       "lines": 75,
@@ -78,11 +85,11 @@
       "sha256": "92e88761f1ec9eba19cfd3a38ed6ba4299524c10466982e1bc2c587d655a66e6"
     },
     "docs/SDF_V137_Maturity_Roadmap.md": {
-      "bytes": 19087,
-      "lines": 194,
-      "min_bytes": 19087,
-      "min_lines": 194,
-      "sha256": "4aa2e81ebbaeaa56e8a3d919da0b93328bb23bc0d063b72c472e45b0c9e206f2"
+      "bytes": 20665,
+      "lines": 207,
+      "min_bytes": 20665,
+      "min_lines": 207,
+      "sha256": "b1c0d813589fe4e692b8ca6bf9e113eb7b29185ccfccd50c231d57f2ccadd4d8"
     },
     "docs/SDF_V137_Parameter_Provenance.md": {
       "bytes": 5106,
@@ -155,11 +162,11 @@
       "sha256": "788d7a08ccf82195e399a3e0676c4917333467e35aa83f34e8a8f6c853c20bdc"
     },
     "docs/TEST_REPORT.md": {
-      "bytes": 5665,
-      "lines": 71,
-      "min_bytes": 5665,
-      "min_lines": 71,
-      "sha256": "cbbb965f20489104782050a3c87d7dc0284f24bb48c70fc295d064b890d1139f"
+      "bytes": 6346,
+      "lines": 78,
+      "min_bytes": 6346,
+      "min_lines": 78,
+      "sha256": "a036b4cde9f24eba268c009d5e8ec85cbc16df5f2cfe235d8b8dbaf83ea3d8f6"
     },
     "docs/Topological Fine-Structure Constant & Lattice Closure Perturbative Correction": {
       "bytes": 5549,
