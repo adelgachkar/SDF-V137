@@ -114,7 +114,7 @@ R8 با سه قطعهٔ مکمل پیاده شد:
   مقایسهٔ اثرهای بازتولیدشده با نسخهٔ کامیت‌شده (JSON با کلیدهای مرتب و مستقل از CRLF) و سپس پنج دروازه
   (`doc_manifest`، `blacklist_check`، `parameter_inventory --strict`، `verify_audit_math`،
   `verify_trihedral_edge_coupling`) و در پایان مجموعه‌آزمون را اجرا می‌کند. گزارش JSON در
-  `results/reproduction_r8.json` نوشته می‌شود و کد خروج صفر فقط وقتی است که همهٔ گام‌ها سبز باشند.
+  `results/reproduction_r8.json` ([آرتیفکت ثبت‌شده](../results/reproduction_r8.json)) نوشته می‌شود و کد خروج صفر فقط وقتی است که همهٔ گام‌ها سبز باشند.
 - **آزمون R8:** `tests/test_sdf_v137_reproduce_r8.py` (قفل هش‌دار، یکتایی پین‌ها، وجود همهٔ هدف‌ها،
   استقلال اثر انگشت از CRLF/ترتیب کلید، و تطابق نسخه‌های نصب‌شدهٔ محیط توسعه با قفل).
 

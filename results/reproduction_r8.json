@@ -1,0 +1,113 @@
+{
+  "step": "R8",
+  "date": "2026-12-26",
+  "mode": "quick",
+  "status": "PASS",
+  "commit": "05073798a23606535b4d1a47419af6b91e91f8fc",
+  "source_dirty": false,
+  "lock_sha256": "4b997951b5bdb244543c070bf5ae95e6f5ece6545ba999fdb319fb0cf596205d",
+  "lock_packages": 17,
+  "python_version": "3.12.6",
+  "install": {
+    "command": "python -m pip install --disable-pip-version-check --require-hashes -r requirements.lock.txt",
+    "exit": 0,
+    "all_packages_hashed": true,
+    "ok": true,
+    "versions_match_lock": true,
+    "mismatches": {},
+    "pip_check_exit": 0,
+    "pip_check_ok": true,
+    "installed": {
+      "colorama": "0.4.6",
+      "contourpy": "1.3.3",
+      "cycler": "0.12.1",
+      "fonttools": "4.61.1",
+      "iniconfig": "2.3.0",
+      "kiwisolver": "1.4.9",
+      "matplotlib": "3.10.8",
+      "numpy": "1.26.4",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.6.0",
+      "Pygments": "2.19.1",
+      "pyparsing": "3.3.1",
+      "pytest": "9.2.0",
+      "python-dateutil": "2.9.0.post0",
+      "scipy": "1.17.1",
+      "six": "1.17.0"
+    }
+  },
+  "reproduce_scripts": {
+    "alpha_second_order": {
+      "command": "python scripts/verify_alpha_second_order.py --write --date 2026-12-11",
+      "exit": 0,
+      "ok": true
+    },
+    "continuum_r6": {
+      "command": "python scripts/continuum_limit_r6.py --write",
+      "exit": 0,
+      "ok": true
+    },
+    "semicrystal_phase": {
+      "command": "python scripts/semicrystal_phase_analysis.py",
+      "exit": 0,
+      "ok": true
+    }
+  },
+  "artifacts": {
+    "results/alpha_second_order.json": {
+      "committed": "974bc4216f3446871a4ef802c3109ba8f748f9e3ff70f3e37a7927ab77094eb1",
+      "regenerated": "974bc4216f3446871a4ef802c3109ba8f748f9e3ff70f3e37a7927ab77094eb1",
+      "match": true
+    },
+    "docs/predictions/PRED-001-results.md": {
+      "committed": "ebda30338320e0849819041591ede17c5a04d2bac019508509a8929ca45e43bc",
+      "regenerated": "ebda30338320e0849819041591ede17c5a04d2bac019508509a8929ca45e43bc",
+      "match": true
+    },
+    "results/continuum_limit_r6.json": {
+      "committed": "46be1b11a8f499857ea38007cdf2d9a64041d3ca48cac3ec2fb8c14e85709120",
+      "regenerated": "46be1b11a8f499857ea38007cdf2d9a64041d3ca48cac3ec2fb8c14e85709120",
+      "match": true
+    },
+    "results/semicrystal_phase_analysis.json": {
+      "committed": "e1ebf2b34cde31e056060f1a1c0d5813fddf1178a45d1c5351ad17c69812affa",
+      "regenerated": "e1ebf2b34cde31e056060f1a1c0d5813fddf1178a45d1c5351ad17c69812affa",
+      "match": true
+    }
+  },
+  "gates": {
+    "doc_manifest": {
+      "command": "python scripts/doc_manifest.py",
+      "exit": 0,
+      "ok": true
+    },
+    "blacklist_check": {
+      "command": "python scripts/blacklist_check.py",
+      "exit": 0,
+      "ok": true
+    },
+    "parameter_inventory": {
+      "command": "python scripts/parameter_inventory.py --strict",
+      "exit": 0,
+      "ok": true
+    },
+    "verify_audit_math": {
+      "command": "python verify_audit_math.py",
+      "exit": 0,
+      "ok": true
+    },
+    "verify_trihedral_edge_coupling": {
+      "command": "python scripts/verify_trihedral_edge_coupling.py",
+      "exit": 0,
+      "ok": true
+    }
+  },
+  "tests": {
+    "command": "python -m pytest -p no:zarr tests/test_sdf_v137_constants_provenance.py tests/test_sdf_v137_continuum_limit.py tests/test_sdf_v137_blacklist.py tests/test_sdf_v137_doc_manifest.py tests/test_sdf_v137_alpha_second_order.py tests/test_sdf_v137_trapped_metric.py tests/test_sdf_v137_reproduce_r8.py",
+    "exit": 0,
+    "counts": {
+      "passed": 70
+    }
+  }
+}

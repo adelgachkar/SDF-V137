@@ -34,6 +34,12 @@
   deterministic scripts regenerated artifacts matching the committed JSON/PRED-001 files, all five gates passed, and 70 tests
   passed (`R8 PASS`, 330.8 s). The full 1534-test single-process run was not repeated in this session; M7 therefore remains partial
   until a full run is recorded.
+- **R8 recorded artifact (2026-12-26):** [results/reproduction_r8.json](../results/reproduction_r8.json) — the machine-readable
+  report written by `python scripts/reproduce_r8.py --quick` (rerun without `--quick` for the full 1534-test suite). It records
+  the cloned commit `05073798a236`, `source_dirty=false`, lock SHA-256 `4b997951…596205d` (17 packages), every installed
+  version vs. lock, `pip check`, the three deterministic script runs, the four regenerated artifacts (all matching), the five
+  gates (all `exit=0`), and the 70-test quick subset (`exit=0`, `R8 PASS`, 310.5 s). The artifact is guarded by
+  `tests/test_sdf_v137_reproduce_r8.py::TestRecordedR8Artifact`.
 - **Reproducibility of earlier stability results (2026-12-17):** 16 stability/invariant tests ran in 3 separate processes with
   `exit=0` and byte-identical logs (SHA-256 `9bc07732774655b1306379117070a4e5d9449f4160ea5819a88f6a1521eea5c9`); a 500-cycle simulation
   reproduced identically (SHA-256 `674bbaebc29a8eb2e3364c1aa0602d4e4430cceb66c06988f3f2d00b6fe5e2a7`).

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.metadata as metadata
+import json
 import subprocess
 import sys
 import tempfile
@@ -17,6 +19,7 @@ import doc_manifest  # noqa: E402
 import reproduce_r8 as r8  # noqa: E402
 
 LOCK = ROOT / "requirements.lock.txt"
+RESULTS_JSON = ROOT / "results" / "reproduction_r8.json"
 
 
 class TestLockedEnvironment(unittest.TestCase):
@@ -121,6 +124,76 @@ class TestLineEndingNormalizedFingerprints(unittest.TestCase):
             except metadata.PackageNotFoundError:
                 self.fail(f"{entry['name']} is not installed in the test environment")
             self.assertEqual(installed, entry["version"], key)
+
+
+
+class TestRecordedR8Artifact(unittest.TestCase):
+    """The recorded R8 report must be a self-consistent, reproducible artifact."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.report = json.loads(RESULTS_JSON.read_text(encoding="utf-8"))
+
+    def test_artifact_exists_and_is_identified(self) -> None:
+        self.assertTrue(RESULTS_JSON.is_file())
+        self.assertEqual(self.report["step"], "R8")
+        self.assertIn(self.report["mode"], ("quick", "full"))
+        self.assertIn(self.report["status"], ("PASS", "FAIL"))
+        self.assertRegex(self.report["commit"], r"^[0-9a-f]{40}$")
+        self.assertIs(self.report["source_dirty"], False)
+
+    def test_lock_identity_matches_committed_lock(self) -> None:
+        pins = r8.load_lock_pins(LOCK)
+        self.assertEqual(self.report["lock_packages"], len(pins))
+        self.assertEqual(
+            self.report["lock_sha256"], hashlib.sha256(LOCK.read_bytes()).hexdigest()
+        )
+
+    def test_install_versions_match_lock(self) -> None:
+        install = self.report["install"]
+        self.assertTrue(install["all_packages_hashed"])
+        self.assertTrue(install["versions_match_lock"])
+        self.assertEqual(install["mismatches"], {})
+        self.assertTrue(install["pip_check_ok"])
+        pins = r8.load_lock_pins(LOCK)
+        for key, entry in pins.items():
+            self.assertEqual(install["installed"][entry["name"]], entry["version"], key)
+
+    def test_scripts_artifacts_and_gates_all_passed(self) -> None:
+        self.assertTrue(self.report["reproduce_scripts"])
+        self.assertTrue(all(e["ok"] for e in self.report["reproduce_scripts"].values()))
+        self.assertTrue(self.report["artifacts"])
+        for rel, entry in self.report["artifacts"].items():
+            self.assertTrue(entry["match"], rel)
+            self.assertIsNotNone(entry["committed"], rel)
+        self.assertEqual(
+            set(self.report["gates"]),
+            {name for name, _ in r8.GATES},
+        )
+        self.assertTrue(all(e["ok"] for e in self.report["gates"].values()))
+
+    def test_status_agrees_with_recorded_checks(self) -> None:
+        tests = self.report["tests"]
+        counts = tests["counts"]
+        ok = (
+            self.report["install"]["ok"]
+            and self.report["install"]["all_packages_hashed"]
+            and self.report["install"]["versions_match_lock"]
+            and self.report["install"]["pip_check_ok"]
+            and all(e["ok"] for e in self.report["reproduce_scripts"].values())
+            and all(e["match"] for e in self.report["artifacts"].values())
+            and all(e["ok"] for e in self.report["gates"].values())
+            and tests["exit"] == 0
+            and counts.get("failed", 0) == 0
+            and counts.get("errors", 0) == 0
+            and counts.get("passed", 0) > 0
+        )
+        self.assertEqual(self.report["status"], "PASS" if ok else "FAIL")
+        self.assertEqual(self.report["status"], "PASS")
+        if self.report["mode"] == "quick":
+            self.assertGreaterEqual(counts["passed"], len(r8.QUICK_TESTS))
+        else:
+            self.assertEqual(tests["command"], "python -m pytest -p no:zarr")
 
 
 if __name__ == "__main__":

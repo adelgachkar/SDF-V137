@@ -405,7 +405,9 @@ def reproduce(args: argparse.Namespace) -> tuple[int, dict[str, Any]]:
         else:
             test_args = ["-m", "pytest", "-p", "no:zarr"]
             test_command = "python " + " ".join(test_args)
-        test_result = _run([str(venv_py), *test_args], cwd=clone_dir, timeout=1200)
+        # Full mode runs the entire suite in one process; the heaviest
+        # research modules take several minutes each, so allow up to 90 min.
+        test_result = _run([str(venv_py), *test_args], cwd=clone_dir, timeout=5400)
         combined = test_result.stdout + test_result.stderr
         counts = {
             kind: int(match.group(1))
